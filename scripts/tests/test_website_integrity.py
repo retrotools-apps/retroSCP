@@ -46,15 +46,28 @@ class WebsiteIntegrityTests(unittest.TestCase):
             self.assertTrue(target.is_file())
         self.assertTrue((entry.parent / ".nojekyll").is_file())
 
-    def test_legacy_privacy_and_support_urls_redirect_to_existing_pages(self):
-        for name in ["privacy", "support"]:
-            with self.subTest(page=name):
-                entry = ROOT / "docs" / (name + ".html")
-                content = entry.read_text()
-                destination = "web/" + name + ".html"
-                self.assertIn('<meta http-equiv="refresh" content="0; url=' + destination + '">', content)
-                self.assertIn(destination, Document(content).links)
-                self.assertTrue((entry.parent / destination).is_file())
+    def test_legacy_privacy_url_redirects_to_existing_page(self):
+        entry = ROOT / "docs/privacy.html"
+        content = entry.read_text()
+        self.assertIn('<meta http-equiv="refresh" content="0; url=web/privacy.html">', content)
+        self.assertIn("web/privacy.html", Document(content).links)
+        self.assertTrue((SITE / "privacy.html").is_file())
+
+    def test_support_is_reachable_without_a_redirect_or_github_account(self):
+        addresses = set()
+        for page in [ROOT / "docs/support.html", SITE / "support.html", SITE / "privacy.html"]:
+            content = page.read_text()
+            self.assertIn("retroSCP", content)
+            self.assertNotIn('http-equiv="refresh"', content)
+            links = Document(content).links
+            contacts = [link for link in links if link.startswith("mailto:")]
+            self.assertTrue(contacts)
+            for contact in contacts:
+                address = urlsplit(contact).path
+                self.assertIn(f">{address}</a>", content)
+                addresses.add(address)
+        self.assertEqual(len(addresses), 1)
+        self.assertIn("web/support.html", Document((ROOT / "docs/support.html").read_text()).links)
 
     def test_generated_public_documents_are_current(self):
         result = subprocess.run(["python3", str(ROOT / "scripts/prepare-website"), "--check"],
@@ -79,6 +92,10 @@ class WebsiteIntegrityTests(unittest.TestCase):
             for link in document.links:
                 with self.subTest(page=page.name, link=link):
                     url = urlsplit(link)
+                    if url.scheme == "mailto":
+                        self.assertIn(page.name, {"support.html", "privacy.html"})
+                        self.assertRegex(link, r"^mailto:[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]+$")
+                        continue
                     if url.scheme or url.netloc:
                         self.assertEqual(url.scheme, "https")
                         continue
