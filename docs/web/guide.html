@@ -2,30 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117">
-<meta name="description" content="Learn how to connect to servers, transfer files, manage SSH tunnels and customize MacSCP.">
-<title>MacSCP — User guide · retroTools</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="macscp.css">
+<meta name="description" content="Learn how to connect to servers, transfer files, manage SSH tunnels and customize retroSCP.">
+<title>retroSCP — User guide · retroTools</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="retroscp.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="header-inner wrap"><a class="brand" href="index.html">retroTools / MacSCP</a><a class="text-link" href="index.html">← MacSCP overview</a></div></header>
+<header><div class="header-inner wrap"><a class="brand" href="index.html">retroTools / retroSCP</a><a class="text-link" href="index.html">← retroSCP overview</a></div></header>
 <main id="main" class="wrap guide-main">
-<p class="eyebrow">MACSCP / USER GUIDE</p>
-<h1>MacSCP user guide</h1>
-<p>Use MacSCP to browse remote files, transfer documents and manage SSH tunnels. It requires macOS 15 or later and runs on Apple Silicon and Intel Macs. The interface is available in seven languages; this guide uses the English names of buttons and menus.</p>
+<p class="eyebrow">RETROSCP / USER GUIDE</p>
+<h1>retroSCP user guide</h1>
+<p>Use retroSCP to browse remote files, transfer documents and manage SSH tunnels. It requires macOS 15 or later and runs on Apple Silicon and Intel Macs. The interface is available in seven languages; this guide uses the English names of buttons and menus.</p>
 <nav class="guide-nav" aria-label="Guide sections"><a href="#connections">Connect</a><a href="#files">Transfer files</a><a href="#paired">Two remotes</a><a href="#terminal">SSH terminal</a><a href="#tunnels">Tunnels</a><a href="#appearance">Display</a><a href="#diagnostics">Troubleshooting</a><a href="#updates">Updates</a><a href="#limits">Help</a></nav>
 
 <section id="connections">
 <h2>Connect to a server</h2>
 <div class="guide-feature">
-<div><ol><li>Choose <strong>New connection</strong>.</li><li>Select <strong>SSH/SFTP</strong>, <strong>S3</strong> or <strong>WebDAV</strong>, then enter the server address.</li><li>Choose a reusable <strong>Login set</strong>, or enter credentials manually.</li><li>Scroll to the end of the form to find <strong>Save connection</strong>, which is on by default. Directly below the switch, you can edit the session name, choose a group, and set the icon and its color. The name follows the host until you edit it. If that name is taken, MacSCP suggests a free name.</li><li>Choose <strong>Connect</strong> to connect and save after a successful login, or <strong>Save</strong> to keep the session without connecting. For a one-time connection, turn <strong>Save connection</strong> off before choosing <strong>Connect</strong>.</li></ol>
+<div><ol><li>Choose <strong>New connection</strong>.</li><li>Select <strong>SSH/SFTP</strong>, <strong>S3</strong> or <strong>WebDAV</strong>, then enter the server address.</li><li>Choose a reusable <strong>Login set</strong>, or enter credentials manually.</li><li>Scroll to the end of the form to find <strong>Save connection</strong>, which is on by default. Directly below the switch, you can edit the session name, choose a group, and set the icon and its color. The name follows the host until you edit it. If that name is taken, retroSCP suggests a free name.</li><li>Choose <strong>Connect</strong> to connect and save after a successful login, or <strong>Save</strong> to keep the session without connecting. For a one-time connection, turn <strong>Save connection</strong> off before choosing <strong>Connect</strong>.</li></ol>
 <p>Login sets reuse a password, private key or local SSH agent across connections. Passwords and passphrases remain in macOS Keychain; a connection can still keep separate credentials.</p></div>
-<figure class="product-shot guide-context-shot form-shot"><a href="assets/screenshots/new-connection-light.webp" aria-label="Open the full-size new connection screenshot"><img src="assets/screenshots/new-connection-light.webp" width="1250" height="712" loading="lazy" alt="MacSCP new connection form using the fictional Production SSH login set"></a><figcaption>Select a named login once, then reuse it across saved connections.</figcaption></figure>
+<figure class="product-shot guide-context-shot form-shot"><a href="assets/screenshots/new-connection-light.webp" aria-label="Open the full-size new connection screenshot"><img src="assets/screenshots/new-connection-light.webp" width="1250" height="712" loading="lazy" alt="retroSCP new connection form using the fictional Production SSH login set"></a><figcaption>Select a named login once, then reuse it across saved connections.</figcaption></figure>
 </div>
-<p>On your first SSH connection, check the host-key fingerprint with the server administrator before accepting it. If a saved key has changed, MacSCP stops the connection. Verify why it changed before updating the saved key.</p>
+<p>On your first SSH connection, check the host-key fingerprint with the server administrator before accepting it. If a saved key has changed, retroSCP stops the connection. Verify why it changed before updating the saved key.</p>
 <h3>Organize and import connections</h3>
 <p>Use groups and subgroups to keep related connections together. Click a group's chevron to expand or collapse it, and use its color dot to choose a color. Dissolving a group keeps its connections.</p>
-<p>To import connections, open the <strong>Sessions</strong> menu and choose the appropriate import action. Supported formats include OpenSSH configuration entries, Cyberduck SFTP/S3 bookmarks, WinSCP INI files and MacSCP exports. Review the imported settings before connecting; some options from other clients are not supported.</p>
+<p>To import connections, open the <strong>Sessions</strong> menu and choose the appropriate import action. Supported formats include OpenSSH configuration entries, Cyberduck SFTP/S3 bookmarks, WinSCP INI files and retroSCP exports. Review the imported settings before connecting; some options from other clients are not supported.</p>
 <p>Open several connections in separate tabs. <strong>Disconnect</strong> ends a file session while keeping its tab; <strong>⌘W</strong> closes the tab. Use <strong>⌘1–9</strong> to select a tab, or <strong>⌃Tab</strong> and <strong>⌃⇧Tab</strong> to move between tabs.</p>
 </section>
 
@@ -34,18 +34,18 @@
 <div class="guide-feature">
 <div><p>The file workspace shows your Mac on the left and the remote server on the right. Open folders or use the path bar to navigate. <strong>Home</strong>, <strong>Root</strong> and <strong>Up</strong> take you to common locations.</p>
 <p>To upload, drag files or folders from the local pane to the remote pane. To download, drag them in the opposite direction. You can also select items and press <strong>Space</strong>, or use the context menu. Drag individual remote files to a Finder folder or the Desktop to download directly into it. For remote folders, transfer to the local pane first.</p></div>
-<figure class="product-shot guide-context-shot workspace-shot"><a href="assets/screenshots/workspace-light.webp" aria-label="Open the full-size file workspace screenshot"><img src="assets/screenshots/workspace-light.webp" width="1250" height="712" loading="lazy" alt="MacSCP file workspace with local and remote panes and colorful connection icons"></a><figcaption>Keep local and remote locations visible together.</figcaption></figure>
+<figure class="product-shot guide-context-shot workspace-shot"><a href="assets/screenshots/workspace-light.webp" aria-label="Open the full-size file workspace screenshot"><img src="assets/screenshots/workspace-light.webp" width="1250" height="712" loading="lazy" alt="retroSCP file workspace with local and remote panes and colorful connection icons"></a><figcaption>Keep local and remote locations visible together.</figcaption></figure>
 </div>
 <p>Follow progress in the source tab's transfer queue. If a file already exists, choose whether to overwrite it, skip it or use another name. You can cancel transfers and set bandwidth limits. Resume is available only for supported protocols and operations.</p>
 <h3>View or edit a file</h3>
 <p>Select a file and choose <strong>File → View</strong> (<strong>F3</strong>) or <strong>File → Edit</strong> (<strong>F4</strong>). Depending on your keyboard settings, you may need to hold <strong>Fn</strong>.</p>
 <div class="guide-feature reverse">
-<figure class="product-shot guide-context-shot binary-shot"><a href="assets/screenshots/large-binary-viewer-light.webp" aria-label="Open the full-size binary file viewer screenshot"><img src="assets/screenshots/large-binary-viewer-light.webp" width="900" height="520" loading="lazy" alt="MacSCP windowed viewer showing a fictional 24 MiB remote binary file in hexadecimal"></a><figcaption>Inspect a bounded window of a large or binary remote file.</figcaption></figure>
+<figure class="product-shot guide-context-shot binary-shot"><a href="assets/screenshots/large-binary-viewer-light.webp" aria-label="Open the full-size binary file viewer screenshot"><img src="assets/screenshots/large-binary-viewer-light.webp" width="900" height="520" loading="lazy" alt="retroSCP windowed viewer showing a fictional 24 MiB remote binary file in hexadecimal"></a><figcaption>Inspect a bounded window of a large or binary remote file.</figcaption></figure>
 <div><h3>Inspect large and binary files</h3><p>The viewer reads bounded windows instead of the complete file. Keep scrolling to load the adjacent window, or drag the vertical scrollbar to jump to a position in the full file. The viewer detects binary content, offers hexadecimal display and searches supported remote files while keeping memory use bounded.</p>
 <p>The editor is intentionally limited to UTF-8 text up to 8 MiB. Use the viewer for larger files or binary data; viewing does not make the file editable.</p></div>
 </div>
 <p>The viewer and editor open in separate windows that stay open when you switch tabs.</p>
-<ul><li>Press <strong>⌘S</strong> to save in the editor.</li><li>In the viewer, use <strong>⌘F</strong> to search and <strong>⌘G</strong> / <strong>⇧⌘G</strong> to move between matches.</li><li>Press <strong>⌘W</strong> to close the document window. MacSCP asks before discarding unsaved edits.</li></ul>
+<ul><li>Press <strong>⌘S</strong> to save in the editor.</li><li>In the viewer, use <strong>⌘F</strong> to search and <strong>⌘G</strong> / <strong>⇧⌘G</strong> to move between matches.</li><li>Press <strong>⌘W</strong> to close the document window. retroSCP asks before discarding unsaved edits.</li></ul>
 <p>Save before disconnecting: disconnecting a session closes its viewer and editor windows. In <strong>Settings → Open With</strong>, choose a default external application or associate extensions with different applications. Any regular remote file can use this path—including documents, spreadsheets and presentations—and saving uploads the changed file back to its original remote path.</p>
 <p>For SSH connections, directory search can find files by name or look for literal text in their contents. You can also request a checksum to compare files; check its displayed type before comparing values.</p>
 </section>
@@ -53,14 +53,14 @@
 <section id="paired">
 <h2>Copy between two remote servers</h2>
 <ol><li>Open two SSH/SFTP sessions.</li><li>Drag one tab onto the <strong>center</strong> of the other. The dragged session appears in the left pane. Dropping near an edge reorders tabs instead.</li><li>Select files and transfer them using drag and drop, <strong>Space</strong>, the context menu or the pane's arrow.</li></ol>
-<p>The paired header shows the copy route. Between different servers, files pass through your Mac. When both panes use the same SSH server, account and connection route, MacSCP can copy directly on that server. Direct copies require a POSIX shell with <code>cp</code>; if the server cannot perform the operation, the copy fails.</p>
+<p>The paired header shows the copy route. Between different servers, files pass through your Mac. When both panes use the same SSH server, account and connection route, retroSCP can copy directly on that server. Direct copies require a POSIX shell with <code>cp</code>; if the server cannot perform the operation, the copy fails.</p>
 <p>A shared jump host does not enable a direct copy between different servers. Different host aliases are not automatically treated as the same server. You cannot copy a file onto itself or a folder into itself.</p>
 <p>Choose <strong>Local / remote view</strong> to return to the usual layout. Both connections stay open and queued copies continue. Closing a destination tab cancels copies being sent to it.</p>
 </section>
 
 <section id="terminal">
 <h2>Open an SSH terminal</h2>
-<p>With an SSH connection selected, click <strong>SSH</strong> or press <strong>⌘T</strong>. MacSCP opens Terminal, iTerm or another configured terminal and builds the system OpenSSH command from the saved endpoint, supported route and available credentials. Your terminal keeps its own profiles, shell and tools; its SSH session is separate from the native file connection.</p>
+<p>With an SSH connection selected, click <strong>SSH</strong> or press <strong>⌘T</strong>. retroSCP opens Terminal, iTerm or another configured terminal and builds the system OpenSSH command from the saved endpoint, supported route and available credentials. Your terminal keeps its own profiles, shell and tools; its SSH session is separate from the native file connection.</p>
 </section>
 
 <section id="tunnels">
@@ -68,19 +68,19 @@
 <div class="guide-feature">
 <div><p>Switch to <strong>Tunnels</strong> and choose <strong>New tunnel</strong>. Select the forwarding type, choose a saved SSH connection and enter the required ports and destination. The tunnel reuses that connection's login set, host-key trust and supported route settings; it does not store a second copy of the credentials.</p>
 <ul><li><strong>Local forwarding</strong> makes a service reachable through a port on your Mac.</li><li><strong>Remote forwarding</strong> opens a listening port on the SSH server.</li><li><strong>SOCKS5</strong> provides a local proxy for applications configured to use it.</li></ul></div>
-<figure class="product-shot guide-context-shot tunnel-shot"><a href="assets/screenshots/tunnels-light.webp" aria-label="Open the full-size tunnel workspace screenshot"><img src="assets/screenshots/tunnels-light.webp" width="1180" height="440" loading="lazy" alt="MacSCP tunnel workspace with an active fictional HTTPS web console and its Open in browser button"></a><figcaption>An active local HTTP or HTTPS tunnel gains an Open in browser button.</figcaption></figure>
+<figure class="product-shot guide-context-shot tunnel-shot"><a href="assets/screenshots/tunnels-light.webp" aria-label="Open the full-size tunnel workspace screenshot"><img src="assets/screenshots/tunnels-light.webp" width="1180" height="440" loading="lazy" alt="retroSCP tunnel workspace with an active fictional HTTPS web console and its Open in browser button"></a><figcaption>An active local HTTP or HTTPS tunnel gains an Open in browser button.</figcaption></figure>
 </div>
 <p>For local and SOCKS tunnels, use <code>127.0.0.1</code> as the listening address to keep access limited to your Mac. Use another address only if other machines should reach the port.</p>
 <p>Tunnels run independently of file tabs. Use <strong>Stop</strong> when finished. An active local HTTP or HTTPS tunnel gains a compass button that opens its local URL; other tunnel types do not.</p>
 <h3>Find and change a tunnel</h3>
 <p>In <strong>All tunnels</strong>, enable <strong>Active only</strong> to show established tunnels, including degraded connections. Turn it off to see stopped, connecting and reconnecting tunnels too. <strong>Start all</strong> and <strong>Stop all</strong> apply to all tunnels even when the filter is enabled. Use groups to start or stop related tunnels together.</p>
 <p>Right-click a tunnel, or open its <strong>…</strong> menu, to rename, duplicate, edit, move or delete it. Renaming leaves it running. Saving an edit stops the tunnel; start it again to apply the changes. Deleting asks for confirmation and stops it.</p>
-<p>Duplicating opens a new tunnel to review before saving, with automatic start disabled. MacSCP suggests a free local port; for remote forwarding, choose another remote listening port yourself.</p>
+<p>Duplicating opens a new tunnel to review before saving, with automatic start disabled. retroSCP suggests a free local port; for remote forwarding, choose another remote listening port yourself.</p>
 <h3>If a port is already in use</h3>
 <p>Choose another listening port in the tunnel editor, or, for a local or SOCKS tunnel, choose <strong>… → Free port and restart…</strong>. Review the application names and process IDs before confirming: this terminates those processes, forcibly if needed, and their unsaved work may be lost. macOS asks for administrator authorization when required.</p>
-<p>MacSCP restarts the tunnel only after freeing the port. This action cannot free a port on a remote server.</p>
+<p>retroSCP restarts the tunnel only after freeing the port. This action cannot free a port on a remote server.</p>
 <h3>Start tunnels automatically</h3>
-<p>In <strong>Settings → Startup</strong>, choose whether to open MacSCP at login, restore windows or start configured tunnels. Restored file tabs remain disconnected until you connect them. Configure automatic reconnection separately for each tunnel. The menu bar icon also provides tunnel status and start/stop actions.</p>
+<p>In <strong>Settings → Startup</strong>, choose whether to open retroSCP at login, restore windows or start configured tunnels. Restored file tabs remain disconnected until you connect them. Configure automatic reconnection separately for each tunnel. The menu bar icon also provides tunnel status and start/stop actions.</p>
 </section>
 
 <section id="appearance">
@@ -104,19 +104,19 @@
 </section>
 
 <section id="updates">
-<h2>Keep MacSCP up to date</h2>
-<p>For GitHub installations, open <strong>Settings → General → Updates</strong> or choose <strong>Check for Updates</strong> from the application menu. MacSCP asks before installing an update and relaunching. If automatic updates are unavailable, download a package from <a href="https://github.com/retrotools-apps/MacSCP/releases">GitHub Releases</a>. Choose the installer marked <strong>notarized</strong> for Developer ID signing and Apple notarization. Legacy ad-hoc packages may require per-application approval on first launch; the release notes identify each package’s signing status.</p>
-<p>Mac App Store installations are updated through the Store. If you built MacSCP from source, rebuild it to update, or install a GitHub package. Build instructions are available in the <a href="https://github.com/retrotools-apps/MacSCP">project repository</a>.</p>
+<h2>Keep retroSCP up to date</h2>
+<p>For GitHub installations, open <strong>Settings → General → Updates</strong> or choose <strong>Check for Updates</strong> from the application menu. retroSCP asks before installing an update and relaunching. If automatic updates are unavailable, download a package from <a href="https://github.com/retrotools-apps/retroSCP/releases">GitHub Releases</a>. Choose the installer marked <strong>notarized</strong> for Developer ID signing and Apple notarization. Legacy ad-hoc packages may require per-application approval on first launch; the release notes identify each package’s signing status.</p>
+<p>Mac App Store installations are updated through the Store. If you built retroSCP from source, rebuild it to update, or install a GitHub package. Build instructions are available in the <a href="https://github.com/retrotools-apps/retroSCP">project repository</a>.</p>
 </section>
 
 <section id="limits">
 <h2>Compatibility and help</h2>
-<p>MacSCP supports SFTP over SSH, S3-compatible storage and WebDAV. FTP, SMB and AFP are not supported. SSH connections can use one jump host and supported TLS-gateway settings; multi-hop jump chains are not supported. RSA authentication requires SHA-512 signature support. If SSH agent authentication is rejected after several attempts, reduce the identities offered by your agent. Route tracing supports IPv4 only.</p>
+<p>retroSCP supports SFTP over SSH, S3-compatible storage and WebDAV. FTP, SMB and AFP are not supported. SSH connections can use one jump host and supported TLS-gateway settings; multi-hop jump chains are not supported. RSA authentication requires SHA-512 signature support. If SSH agent authentication is rejected after several attempts, reduce the identities offered by your agent. Route tracing supports IPv4 only.</p>
 <p>When exporting connections, follow the dialog's encryption options to protect credentials. WinSCP export requires a master password.</p>
-<p>Report ordinary bugs through <a href="https://github.com/retrotools-apps/MacSCP/issues">GitHub Issues</a>. Include the MacSCP version and steps to reproduce the problem, with sensitive information removed. For suspected vulnerabilities, follow the <a href="https://github.com/retrotools-apps/MacSCP/security/policy">security policy</a>.</p>
+<p>Report ordinary bugs through <a href="https://github.com/retrotools-apps/retroSCP/issues">GitHub Issues</a>. Include the retroSCP version and steps to reproduce the problem, with sensitive information removed. For suspected vulnerabilities, follow the <a href="https://github.com/retrotools-apps/retroSCP/security/policy">security policy</a>.</p>
 <p><a href="changelog.html">Release notes</a> · <a href="license.html">License</a> · <a href="notices.html">Third-party notices</a></p>
 </section>
 </main>
-<footer><div class="wrap footer-bottom"><span>© 2026 retroTools</span><a href="index.html">MacSCP overview</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>macOS 15+</span></div></footer>
+<footer><div class="wrap footer-bottom"><span>© 2026 retroTools</span><a href="index.html">retroSCP overview</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>macOS 15+</span></div></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@ import Foundation
 
 // Verify using only the embedded public key, never the signing secret.
 func require(_ condition: Bool, _ message: String) throws {
-    if !condition { throw NSError(domain: "MacSCPAppcast", code: 1,
+    if !condition { throw NSError(domain: "RetroSCPAppcast", code: 1,
                                   userInfo: [NSLocalizedDescriptionKey: message]) }
 }
 
@@ -24,7 +24,7 @@ do {
                 "Application must require signed feeds and archive verification")
     guard let version = info["CFBundleShortVersionString"] as? String,
           let build = info["CFBundleVersion"] as? String else {
-        throw NSError(domain: "MacSCPAppcast", code: 1,
+        throw NSError(domain: "RetroSCPAppcast", code: 1,
                       userInfo: [NSLocalizedDescriptionKey: "Missing application version"])
     }
 
@@ -32,7 +32,7 @@ do {
     // Accept only the format emitted by our pinned generate_appcast tool.
     let marker = Data("<!-- sparkle-signatures:\n".utf8)
     guard let range = feed.range(of: marker) else {
-        throw NSError(domain: "MacSCPAppcast", code: 1,
+        throw NSError(domain: "RetroSCPAppcast", code: 1,
                       userInfo: [NSLocalizedDescriptionKey: "Unsigned appcast rejected"])
     }
     let content = Data(feed[..<range.lowerBound])
@@ -50,14 +50,14 @@ do {
     let enclosures = try document.nodes(forXPath: "/rss/channel/item/enclosure")
     try require(enclosures.count == 1, "Missing or ambiguous update archive")
     guard let enclosure = enclosures.first as? XMLElement else {
-        throw NSError(domain: "MacSCPAppcast", code: 1)
+        throw NSError(domain: "RetroSCPAppcast", code: 1)
     }
     let namespace = "http://www.andymatuschak.org/xml-namespaces/sparkle"
     let signatureText = enclosure.attribute(forLocalName: "edSignature", uri: namespace)?.stringValue ?? ""
     let archiveSignature = Data(base64Encoded: signatureText) ?? Data()
     try require(key.isValidSignature(archiveSignature, for: archive), "Archive signature verification failed")
     try require(enclosure.attribute(forName: "length")?.stringValue == String(archive.count), "Archive length mismatch")
-    let expectedURL = "https://github.com/retrotools-apps/MacSCP/releases/download/v\(version)/\(archiveURL.lastPathComponent)"
+    let expectedURL = "https://github.com/retrotools-apps/retroSCP/releases/download/v\(version)/\(archiveURL.lastPathComponent)"
     try require(enclosure.attribute(forName: "url")?.stringValue == expectedURL, "Unexpected update download URL")
     let children = items[0].children ?? []
     let versionNode = children.filter { $0.localName == "version" && $0.uri == namespace }

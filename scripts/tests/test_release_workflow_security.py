@@ -103,7 +103,7 @@ class ReleaseWorkflowSecurityTests(unittest.TestCase):
                        DEFAULT_BRANCH="main",
                        EVENT_NAME="workflow_dispatch",
                        GITHUB_REF="refs/heads/main",
-                       GITHUB_REPOSITORY="retrotools-apps/MacSCP",
+                       GITHUB_REPOSITORY="retrotools-apps/retroSCP",
                        GITHUB_OUTPUT=str(output))
             accepted = subprocess.run(["/bin/bash", "-c", script], env=env,
                                       text=True, capture_output=True)

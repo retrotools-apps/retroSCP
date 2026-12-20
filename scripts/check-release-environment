@@ -4,28 +4,28 @@
 # presence and public identifier shape without printing secret contents.
 set -euo pipefail
 missing=0
-for name in MACSCP_DEVELOPER_ID_P12_BASE64 MACSCP_DEVELOPER_ID_P12_PASSWORD \
-    MACSCP_NOTARY_PRIVATE_KEY MACSCP_NOTARY_KEY_ID MACSCP_NOTARY_ISSUER_ID \
-    MACSCP_SIGN_IDENTITY MACSCP_TEAM_ID MACSCP_SPARKLE_PRIVATE_KEY; do
+for name in RETROSCP_DEVELOPER_ID_P12_BASE64 RETROSCP_DEVELOPER_ID_P12_PASSWORD \
+    RETROSCP_NOTARY_PRIVATE_KEY RETROSCP_NOTARY_KEY_ID RETROSCP_NOTARY_ISSUER_ID \
+    RETROSCP_SIGN_IDENTITY RETROSCP_TEAM_ID RETROSCP_SPARKLE_PRIVATE_KEY; do
     if [ -z "${!name:-}" ]; then
         echo "::error::Missing release configuration: $name. Check GitHub Actions secrets and variables."
         missing=1
     fi
 done
-if [[ -n "${MACSCP_TEAM_ID:-}" && ! "$MACSCP_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
-    echo "::error::Invalid MACSCP_TEAM_ID release variable."
+if [[ -n "${RETROSCP_TEAM_ID:-}" && ! "$RETROSCP_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+    echo "::error::Invalid RETROSCP_TEAM_ID release variable."
     missing=1
 fi
-if [[ -n "${MACSCP_NOTARY_KEY_ID:-}" && ! "$MACSCP_NOTARY_KEY_ID" =~ ^[A-Z0-9]{10,}$ ]]; then
-    echo "::error::Invalid MACSCP_NOTARY_KEY_ID release variable."
+if [[ -n "${RETROSCP_NOTARY_KEY_ID:-}" && ! "$RETROSCP_NOTARY_KEY_ID" =~ ^[A-Z0-9]{10,}$ ]]; then
+    echo "::error::Invalid RETROSCP_NOTARY_KEY_ID release variable."
     missing=1
 fi
-if [[ -n "${MACSCP_NOTARY_ISSUER_ID:-}" && ! "$MACSCP_NOTARY_ISSUER_ID" =~ ^[0-9A-Fa-f-]{36}$ ]]; then
-    echo "::error::Invalid MACSCP_NOTARY_ISSUER_ID release variable."
+if [[ -n "${RETROSCP_NOTARY_ISSUER_ID:-}" && ! "$RETROSCP_NOTARY_ISSUER_ID" =~ ^[0-9A-Fa-f-]{36}$ ]]; then
+    echo "::error::Invalid RETROSCP_NOTARY_ISSUER_ID release variable."
     missing=1
 fi
-if [[ -n "${MACSCP_SIGN_IDENTITY:-}" && "$MACSCP_SIGN_IDENTITY" != "Developer ID Application:"* ]]; then
-    echo "::error::MACSCP_SIGN_IDENTITY must name a Developer ID Application certificate."
+if [[ -n "${RETROSCP_SIGN_IDENTITY:-}" && "$RETROSCP_SIGN_IDENTITY" != "Developer ID Application:"* ]]; then
+    echo "::error::RETROSCP_SIGN_IDENTITY must name a Developer ID Application certificate."
     missing=1
 fi
 exit "$missing"

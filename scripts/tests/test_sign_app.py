@@ -19,22 +19,22 @@ class SigningTests(unittest.TestCase):
         self.assertEqual(set(metadata["CFBundleLocalizations"]), {"en", "de", "fr", "pl", "es", "ro", "it"})
         self.assertEqual(metadata["CFBundleShortVersionString"], version)
         for key in ["CFBundleName", "CFBundleDisplayName", "CFBundleExecutable"]:
-            self.assertEqual(metadata[key], "MacSCP")
+            self.assertEqual(metadata[key], "retroSCP")
         for exported in metadata["UTExportedTypeDeclarations"]:
             self.assertTrue(exported["UTTypeIdentifier"].startswith("retroTools.MacSCP."))
 
     def setUp(self):
-        self.scratch = tempfile.TemporaryDirectory(prefix="macscp-sign-test-")
+        self.scratch = tempfile.TemporaryDirectory(prefix="retroscp-sign-test-")
         self.addCleanup(self.scratch.cleanup)
         self.root = Path(self.scratch.name)
         self.script = Path(__file__).resolve().parents[1] / "sign-app"
-        self.app = self.root / "MacSCP.app"
-        for folder in ["MacOS", "Resources/macSCP_MacSCPAppKit.bundle", "Resources/macSCP_macSCPCore.bundle"]:
+        self.app = self.root / "retroSCP.app"
+        for folder in ["MacOS", "Resources/retroSCP_retroSCPAppKit.bundle", "Resources/retroSCP_retroSCPCore.bundle"]:
             (self.app / "Contents" / folder).mkdir(parents=True, exist_ok=True)
-        for binary in ["MacSCP"]:
+        for binary in ["retroSCP"]:
             (self.app / "Contents/MacOS" / binary).touch()
         with (self.app / "Contents/Info.plist").open("wb") as stream:
-            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "MacSCPDistribution": "direct"}, stream)
+            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "retroSCPDistribution": "direct"}, stream)
         tools = self.root / "tools"
         tools.mkdir()
         security = tools / "security"
@@ -48,7 +48,7 @@ if '-dvv' in args:
     if os.environ.get('SIGN_TEST_ADHOC'):
         print('Signature=adhoc\\nTeamIdentifier=not set')
     else:
-        print('TeamIdentifier=' + os.environ['MACSCP_TEAM_ID'])
+        print('TeamIdentifier=' + os.environ['RETROSCP_TEAM_ID'])
     if os.environ.get('SIGN_TEST_VERBOSE_TAIL'):
         print('fixture signature details ' * 10000)
 if '--force' in args:
@@ -62,7 +62,7 @@ if '--force' in args:
         codesign.chmod(0o700)
         self.log = self.root / "signing.jsonl"
         self.env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ["PATH"],
-                        MACSCP_SIGN_IDENTITY="Apple Development: Fixture", MACSCP_TEAM_ID="TESTTEAM01",
+                        RETROSCP_SIGN_IDENTITY="Apple Development: Fixture", RETROSCP_TEAM_ID="TESTTEAM01",
                         SIGN_TEST_LOG=str(self.log))
 
     def run_script(self, *args):
@@ -86,7 +86,7 @@ if '--force' in args:
             self.assertEqual(record["arguments"][record["arguments"].index("--identifier") + 1], "retroTools.MacSCP")
 
     def test_development_executable_has_a_stable_identity_without_restricted_entitlements(self):
-        binary = self.app / "Contents/MacOS/MacSCP"
+        binary = self.app / "Contents/MacOS/retroSCP"
         binary.chmod(0o700)
         result = self.run_script("--executable", str(binary))
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -101,7 +101,7 @@ if '--force' in args:
         self.assertFalse(self.log.exists())
 
     def test_developer_id_uses_secure_timestamps_and_standard_keychain(self):
-        self.env['MACSCP_SIGN_IDENTITY'] = 'Developer ID Application: Fixture'
+        self.env['RETROSCP_SIGN_IDENTITY'] = 'Developer ID Application: Fixture'
         (self.root / 'tools/security').write_text(
             "#!/bin/sh\nprintf '%s\\n' '1) fixture Developer ID Application: Fixture'\n")
         for relative in ('Autoupdate', 'Updater.app'):
@@ -126,11 +126,11 @@ if '--force' in args:
         self.assertFalse(self.log.exists())
 
     def test_developer_id_rejects_store_packages_before_signing(self):
-        self.env['MACSCP_SIGN_IDENTITY'] = 'Developer ID Application: Fixture'
+        self.env['RETROSCP_SIGN_IDENTITY'] = 'Developer ID Application: Fixture'
         (self.root / 'tools/security').write_text(
             "#!/bin/sh\nprintf '%s\\n' '1) fixture Developer ID Application: Fixture'\n")
         with (self.app / 'Contents/Info.plist').open('wb') as stream:
-            plistlib.dump({'CFBundleIdentifier': 'retroTools.MacSCP', 'MacSCPDistribution': 'app-store'}, stream)
+            plistlib.dump({'CFBundleIdentifier': 'retroTools.MacSCP', 'retroSCPDistribution': 'app-store'}, stream)
         result = self.run_script('--developer-id', str(self.app))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('direct-distribution', result.stderr)
@@ -142,8 +142,8 @@ if '--force' in args:
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_explicit_ad_hoc_app_needs_no_apple_identity_or_restricted_entitlements(self):
-        self.env.pop("MACSCP_SIGN_IDENTITY")
-        self.env.pop("MACSCP_TEAM_ID")
+        self.env.pop("RETROSCP_SIGN_IDENTITY")
+        self.env.pop("RETROSCP_TEAM_ID")
         self.env["SIGN_TEST_ADHOC"] = "1"
         (self.root / "tools/security").write_text("#!/bin/sh\nexit 99\n")
         for relative in ("Autoupdate", "Updater.app"):
@@ -165,31 +165,31 @@ if '--force' in args:
 
     def test_ad_hoc_signing_cannot_be_used_for_a_store_package(self):
         with (self.app / "Contents/Info.plist").open("wb") as stream:
-            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "MacSCPDistribution": "app-store"}, stream)
+            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "retroSCPDistribution": "app-store"}, stream)
         self.assertNotEqual(self.run_script("--ad-hoc", str(self.app)).returncode, 0)
         self.assertFalse(self.log.exists())
 
     def test_ad_hoc_identity_is_rejected(self):
-        self.env["MACSCP_SIGN_IDENTITY"] = "-"
+        self.env["RETROSCP_SIGN_IDENTITY"] = "-"
         result = self.run_script("--check")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ad-hoc", result.stderr)
         self.assertFalse(self.log.exists())
 
     def test_invalid_team_stops_before_signing(self):
-        self.env["MACSCP_TEAM_ID"] = "invalid;team"
+        self.env["RETROSCP_TEAM_ID"] = "invalid;team"
         self.assertNotEqual(self.run_script().returncode, 0)
         self.assertFalse(self.log.exists())
 
     def test_missing_identity_is_not_created_implicitly(self):
-        self.env["MACSCP_SIGN_IDENTITY"] = "Missing identity"
+        self.env["RETROSCP_SIGN_IDENTITY"] = "Missing identity"
         self.assertNotEqual(self.run_script().returncode, 0)
         self.assertFalse(self.log.exists())
 
     def test_github_release_rejects_store_distribution_before_any_signing(self):
         environment = self.env.copy()
-        environment.pop("MACSCP_SIGN_IDENTITY", None)
-        environment["MACSCP_DISTRIBUTION"] = "app-store"
+        environment.pop("RETROSCP_SIGN_IDENTITY", None)
+        environment["RETROSCP_DISTRIBUTION"] = "app-store"
         result = subprocess.run(["/bin/bash", str(self.script.parent / "release")], env=environment,
                                 capture_output=True, text=True, timeout=20)
         self.assertNotEqual(result.returncode, 0)

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class PublicTreeTests(unittest.TestCase):
     def setUp(self):
-        self.scratch = tempfile.TemporaryDirectory(prefix="macscp-public-tree-")
+        self.scratch = tempfile.TemporaryDirectory(prefix="retroscp-public-tree-")
         self.addCleanup(self.scratch.cleanup)
         self.root = Path(self.scratch.name)
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)

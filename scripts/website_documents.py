@@ -116,33 +116,33 @@ def page(title, description, source_name, body, toc):
     controls = '<button type="button" data-license-toggle hidden>Expand license texts</button>' if 'class="license-text"' in body else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} — MacSCP</title>
+<meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} — retroSCP</title>
 <meta name="google-site-verification" content="p1cGJkXF_bga7NtXfJ41IDm2zVj3asbsppiYto5jiM0" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="macscp.css"><script src="script.js" defer></script></head>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="retroscp.css"><script src="script.js" defer></script></head>
 <body class="document-page"><a class="skip" href="#main">Skip to content</a>
-<header><div class="header-inner wrap"><a class="document-brand" href="index.html">retroTools / MacSCP</a>
+<header><div class="header-inner wrap"><a class="document-brand" href="index.html">retroTools / retroSCP</a>
 <nav aria-label="Documentation"><a href="guide.html">User guide</a><a href="changelog.html">Release notes</a><a href="notices.html">Third-party notices</a></nav></div></header>
-<main id="main" class="wrap document-main"><div class="document-heading"><p class="eyebrow">MACSCP / DOCUMENTATION</p>
+<main id="main" class="wrap document-main"><div class="document-heading"><p class="eyebrow">RETROSCP / DOCUMENTATION</p>
 <h1>{escape(title)}</h1><p>{escape(description)}</p><div class="document-tools"><a class="document-source" href="{source_name}" download>Download the original source</a>{controls}</div></div>
 <div class="document-layout"><aside><nav aria-label="On this page">{navigation}<a href="license.html">Application license</a></nav></aside>
 <article class="document-body">{body}</article></div></main>
-<footer><div class="wrap footer-bottom"><span>© 2026 retroTools</span><a href="index.html">MacSCP overview</a><a href="license.html">GPLv3 or later</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></footer></body></html>
+<footer><div class="wrap footer-bottom"><span>© 2026 retroTools</span><a href="index.html">retroSCP overview</a><a href="license.html">GPLv3 or later</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></footer></body></html>
 '''
 
 
 def generated_pages(root):
     pages = {}
     for source_name, title, description, legal in [
-        ("CHANGELOG.md", "Release notes", "Changes and improvements in each MacSCP release.", False),
+        ("CHANGELOG.md", "Release notes", "Changes and improvements in each retroSCP release.", False),
         ("THIRD_PARTY_NOTICES.md", "Third-party notices", "Dependencies, source revisions and original license notices.", True),
     ]:
         body, toc = markdown((root / source_name).read_text(), legal=legal)
         pages[PAGES[source_name]] = page(title, description, source_name, body, toc)
-    introduction = (root / "licenses/macSCP-NOTICE.txt").read_text()
+    introduction = (root / "licenses/retroSCP-NOTICE.txt").read_text()
     license_text = (root / "LICENSE").read_text()
     body, toc = markdown(introduction)
     toc.append(("gpl", "GNU GPL version 3"))
     body += '<h2 id="gpl">GNU General Public License</h2><pre class="legal-copy"><code>' + escape(license_text) + '</code></pre>'
-    pages["license.html"] = page("Application license", "MacSCP is licensed under the GNU GPL, version 3 or later.",
+    pages["license.html"] = page("Application license", "retroSCP is licensed under the GNU GPL, version 3 or later.",
                                  "LICENCE.md", body, toc)
     return pages

@@ -1,4 +1,4 @@
-MacSCP static website
+retroSCP static website
 
 The source website uses the project's current version, changelog and native
 demonstration screenshots. No real sessions or desktop captures are used.

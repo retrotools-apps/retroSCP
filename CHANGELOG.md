@@ -17,7 +17,7 @@
 
 ### Highlights
 
-* **interface:** Restore the main window from the Dock or Show MacSCP after background startup, hiding, minimizing or closing all main windows.
+* **interface:** Restore the main window from the Dock or Show retroSCP after background startup, hiding, minimizing or closing all main windows.
 
 ## [1.5.0] (2026-11-14)
 
@@ -55,7 +55,7 @@
 
 ### Highlights
 
-* **sharing:** Export or share connections, groups, tunnels and login sets in one portable `.macscp` archive.
+* **sharing:** Export or share connections, groups, tunnels and login sets in one portable `.retroscp` archive.
 * **connections:** Open SSH terminals directly and start on All Connections instead of an empty connection form.
 * **interface:** Improved connection actions and made lost tunnels clearly offer Restart.
 
@@ -92,5 +92,5 @@
 * **workflows:** Pair two SCP tabs for remote-to-remote copies through the Mac, or server-side copies on the same SSH endpoint. Open external editors and SSH terminals.
 * **diagnostics:** Check the configured connection route, trace failed connections, inspect connected-server information and measure upload/download throughput in Mbit/s.
 * **security:** Keep saved passwords and passphrases in macOS Keychain. Confirm unknown SSH host keys; changed host keys stop the connection.
-* **languages:** Use MacSCP in English, French, German, Spanish, Italian, Romanian or Polish.
+* **languages:** Use retroSCP in English, French, German, Spanish, Italian, Romanian or Polish.
 * **updates:** Install direct-distribution updates through signed Sparkle feeds and archives, with explicit installation and relaunch confirmation.

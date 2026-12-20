@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parents[2]
 class SimplifiedProductTests(unittest.TestCase):
     def test_application_is_the_only_executable_with_the_expected_engine(self):
         manifest = (ROOT / "Package.swift").read_text()
-        self.assertIn('.executable(name: "MacSCP", targets: ["MacSCPMain"])', manifest)
-        self.assertEqual(re.findall(r'\.executable\(name: "([^"]+)"', manifest), ["MacSCP"])
+        self.assertIn('.executable(name: "retroSCP", targets: ["retroSCPMain"])', manifest)
+        self.assertEqual(re.findall(r'\.executable\(name: "([^"]+)"', manifest), ["retroSCP"])
         self.assertNotIn('swift-argument-parser', manifest)
         pins = json.loads((ROOT / "Vendor/Package.resolved").read_text())["pins"]
         self.assertTrue(any(pin["identity"] == "citadel" for pin in pins))
 
     def test_terminal_settings_offer_only_external_applications(self):
-        settings = (ROOT / "Sources/MacSCPAppKit/SettingsView.swift").read_text()
+        settings = (ROOT / "Sources/retroSCPAppKit/SettingsView.swift").read_text()
         section = settings.split('private struct TerminalSettingsTab: View {', 1)[1]
         section = section.split('private struct ShortcutsSettingsTab:', 1)[0]
         for target in ["terminalApp", "iTerm", "custom"]:
@@ -26,16 +26,16 @@ class SimplifiedProductTests(unittest.TestCase):
         self.assertNotIn('.builtIn', section)
         self.assertNotIn('case cli', settings)
         for locale in ["en", "de", "fr", "pl", "es", "ro", "it"]:
-            catalog = ROOT / f"Sources/MacSCPAppKit/Resources/{locale}.lproj/Localizable.strings"
+            catalog = ROOT / f"Sources/retroSCPAppKit/Resources/{locale}.lproj/Localizable.strings"
             self.assertIn('"settings.terminal.externalOnly.footer" = ', catalog.read_text())
 
     def test_packaging_and_signing_do_not_require_a_cli_binary(self):
         package = (ROOT / "scripts/package-app").read_text()
-        self.assertIn('$ARM_BIN/MacSCP', package)
-        self.assertNotIn('Contents/MacOS/macscp-cli', package)
+        self.assertIn('$ARM_BIN/retroSCP', package)
+        self.assertNotIn('Contents/MacOS/retroscp-cli', package)
         signing = (ROOT / "scripts/sign-app").read_text()
         self.assertIn('retroTools.MacSCP', signing)
-        self.assertNotIn('Contents/MacOS/macscp-cli', signing)
+        self.assertNotIn('Contents/MacOS/retroscp-cli', signing)
 
     def test_ci_no_longer_downloads_an_unused_metal_toolchain(self):
         for workflow in ["ci.yml", "release.yml"]:

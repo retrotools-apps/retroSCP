@@ -1,4 +1,4 @@
-"""Offline checks for MacSCP's factual static website and legal documents."""
+"""Offline checks for retroSCP's factual static website and legal documents."""
 import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
@@ -77,7 +77,7 @@ class WebsiteIntegrityTests(unittest.TestCase):
 
     def test_canonical_application_licence_preserves_the_gpl_text(self):
         licence = (ROOT / "LICENSE").read_text()
-        self.assertIn("SPDX-License-Identifier: GPL-3.0-or-later", (ROOT / "licenses/macSCP-NOTICE.txt").read_text())
+        self.assertIn("SPDX-License-Identifier: GPL-3.0-or-later", (ROOT / "licenses/retroSCP-NOTICE.txt").read_text())
         body = licence
         self.assertIn("GNU GENERAL PUBLIC LICENSE", body)
         self.assertIn("17. Interpretation of Sections 15 and 16.", body)
@@ -111,11 +111,11 @@ class WebsiteIntegrityTests(unittest.TestCase):
         index = (SITE / "index.html").read_text()
         readme = (ROOT / "README.md").read_text()
         self.assertNotIn("data-version", index)
-        self.assertIn("https://github.com/retrotools-apps/MacSCP/releases/latest",
+        self.assertIn("https://github.com/retrotools-apps/retroSCP/releases/latest",
                       Document(index).links)
-        self.assertIn("https://github.com/retrotools-apps/MacSCP/releases", Document(index).links)
-        self.assertIn("https://github.com/retrotools-apps/MacSCP/releases/latest", readme)
-        frozen_release = re.compile(r"(?:MacSCP-|Version\s+)\d+\.\d+\.\d+")
+        self.assertIn("https://github.com/retrotools-apps/retroSCP/releases", Document(index).links)
+        self.assertIn("https://github.com/retrotools-apps/retroSCP/releases/latest", readme)
+        frozen_release = re.compile(r"(?:retroSCP-|Version\s+)\d+\.\d+\.\d+")
         self.assertNotRegex(index, frozen_release)
         self.assertNotRegex(readme, frozen_release)
         screenshots = [image for image in Document(index).images if image["src"].endswith(".webp")]
@@ -144,13 +144,13 @@ class WebsiteIntegrityTests(unittest.TestCase):
         self.assertIn("IntersectionObserver", script)
         self.assertIn("prefers-reduced-motion: reduce", script)
         self.assertNotRegex(script, r"\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(")
-        self.assertIn("@media(prefers-reduced-motion:reduce)", (SITE / "macscp.css").read_text())
+        self.assertIn("@media(prefers-reduced-motion:reduce)", (SITE / "retroscp.css").read_text())
 
     def test_guide_navigation_has_its_own_visibility_rule(self):
         guide = (SITE / "guide.html").read_text()
         self.assertIn('class="wrap guide-main"', guide)
         self.assertIn('class="guide-nav"', guide)
-        self.assertRegex((SITE / "macscp.css").read_text(),
+        self.assertRegex((SITE / "retroscp.css").read_text(),
                          r"\.guide-main\s+\.guide-nav\s+a\s*\{[^}]*display:\s*inline")
 
     def test_privacy_and_support_are_public_and_exported(self):
@@ -161,7 +161,7 @@ class WebsiteIntegrityTests(unittest.TestCase):
             self.assertIn("support.html", Document((SITE / page).read_text()).links)
 
     def test_deployment_export_contains_public_assets_but_not_local_notes(self):
-        with tempfile.TemporaryDirectory(prefix="macscp-site-export-") as directory:
+        with tempfile.TemporaryDirectory(prefix="retroscp-site-export-") as directory:
             output = Path(directory) / "site"
             result = subprocess.run(["python3", str(ROOT / "scripts/prepare-website"), "--output", str(output)],
                                     capture_output=True, text=True, timeout=10)
@@ -178,7 +178,7 @@ class WebsiteIntegrityTests(unittest.TestCase):
                         self.assertTrue((page.parent / unquote(url.path)).is_file())
 
     def test_deployment_export_does_not_overwrite_an_existing_directory(self):
-        with tempfile.TemporaryDirectory(prefix="macscp-site-existing-") as directory:
+        with tempfile.TemporaryDirectory(prefix="retroscp-site-existing-") as directory:
             sentinel = Path(directory) / "keep.txt"
             sentinel.write_text("existing content")
             result = subprocess.run(["python3", str(ROOT / "scripts/prepare-website"), "--output", directory],

@@ -1,4 +1,4 @@
-name: RetroTools MacSCP CI
+name: retroTools retroSCP CI
 
 on:
   push:

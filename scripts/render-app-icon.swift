@@ -95,8 +95,8 @@ try comparison.write(to: output.appendingPathComponent("comparison.png"))
 if arguments.contains("--install") {
     let icon = try Data(contentsOf: output.appendingPathComponent("AppIcon.icns"))
     try icon.write(to: root.appendingPathComponent("Resources/AppIcon.icns"), options: .atomic)
-    try icon.write(to: root.appendingPathComponent("Sources/MacSCPAppKit/Resources/AppIcon.icns"), options: .atomic)
+    try icon.write(to: root.appendingPathComponent("Sources/retroSCPAppKit/Resources/AppIcon.icns"), options: .atomic)
     let menu = try Data(contentsOf: output.appendingPathComponent("MenuBarIcon.pdf"))
-    try menu.write(to: root.appendingPathComponent("Sources/MacSCPAppKit/Resources/MenuBarIcon.pdf"), options: .atomic)
+    try menu.write(to: root.appendingPathComponent("Sources/retroSCPAppKit/Resources/MenuBarIcon.pdf"), options: .atomic)
 }
 print("Rendered icon, template and size comparison in \(output.path)")

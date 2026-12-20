@@ -5,14 +5,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 VALID = {
-    "MACSCP_DEVELOPER_ID_P12_BASE64": "Zml4dHVyZQ==",
-    "MACSCP_DEVELOPER_ID_P12_PASSWORD": "fixture-password",
-    "MACSCP_NOTARY_PRIVATE_KEY": "fixture-private-key",
-    "MACSCP_NOTARY_KEY_ID": "FIXTURE001",
-    "MACSCP_NOTARY_ISSUER_ID": "12345678-1234-1234-1234-123456789abc",
-    "MACSCP_SIGN_IDENTITY": "Developer ID Application: Fixture (TEAMFIX001)",
-    "MACSCP_TEAM_ID": "TEAMFIX001",
-    "MACSCP_SPARKLE_PRIVATE_KEY": "fixture-sparkle-key",
+    "RETROSCP_DEVELOPER_ID_P12_BASE64": "Zml4dHVyZQ==",
+    "RETROSCP_DEVELOPER_ID_P12_PASSWORD": "fixture-password",
+    "RETROSCP_NOTARY_PRIVATE_KEY": "fixture-private-key",
+    "RETROSCP_NOTARY_KEY_ID": "FIXTURE001",
+    "RETROSCP_NOTARY_ISSUER_ID": "12345678-1234-1234-1234-123456789abc",
+    "RETROSCP_SIGN_IDENTITY": "Developer ID Application: Fixture (TEAMFIX001)",
+    "RETROSCP_TEAM_ID": "TEAMFIX001",
+    "RETROSCP_SPARKLE_PRIVATE_KEY": "fixture-sparkle-key",
 }
 
 

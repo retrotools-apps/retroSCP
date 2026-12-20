@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class ThirdPartyNoticesTests(unittest.TestCase):
     def setUp(self):
-        scratch = tempfile.TemporaryDirectory(prefix="macscp-notices-test-")
+        scratch = tempfile.TemporaryDirectory(prefix="retroscp-notices-test-")
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
         script = (ROOT / "scripts/third-party-notices").read_text()
@@ -35,10 +35,10 @@ class ThirdPartyNoticesTests(unittest.TestCase):
         self.write("licenses/macSCP-upstream-MIT.txt", "Inherited license fixture\n")
         self.write("licenses/simple-icons-CC0.txt", "Icon license fixture\n")
         self.write("licenses/tabler-icons-MIT.txt", "Tabler license fixture\n")
-        self.write("Sources/MacSCPAppKit/Resources/TablerOutline.json", json.dumps({
+        self.write("Sources/retroSCPAppKit/Resources/TablerOutline.json", json.dumps({
             "repository": "https://example.com/tabler", "version": "1.0.0", "revision": "fixture-revision",
         }))
-        self.write("Sources/MacSCPAppKit/Resources/ApplicationLogos.json", json.dumps({
+        self.write("Sources/retroSCPAppKit/Resources/ApplicationLogos.json", json.dumps({
             "repository": "https://example.com/icons", "revision": "fixture",
             "additionalProviders": {"tabler-icons": {
                 "repository": "https://example.com/tabler", "version": "1.0.0",

@@ -2,25 +2,25 @@
 import PackageDescription
 import Foundation
 
-let storeBuild = ProcessInfo.processInfo.environment["MACSCP_DISTRIBUTION"] == "app-store"
-let withSparkle = !storeBuild && ProcessInfo.processInfo.environment["MACSCP_ENABLE_SPARKLE"] == "1"
+let storeBuild = ProcessInfo.processInfo.environment["RETROSCP_DISTRIBUTION"] == "app-store"
+let withSparkle = !storeBuild && ProcessInfo.processInfo.environment["RETROSCP_ENABLE_SPARKLE"] == "1"
 let sparklePath = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     .appendingPathComponent(".build/sparkle/Build/Products/Release").path
 let appSettings: [SwiftSetting] = [.swiftLanguageMode(.v6)]
-    + (storeBuild ? [.define("MACSCP_APP_STORE")] : [])
-    + (withSparkle ? [.define("MACSCP_SPARKLE"), .unsafeFlags(["-F", sparklePath])] : [])
+    + (storeBuild ? [.define("RETROSCP_APP_STORE")] : [])
+    + (withSparkle ? [.define("RETROSCP_SPARKLE"), .unsafeFlags(["-F", sparklePath])] : [])
 let sparkleLinkSettings: [LinkerSetting] = withSparkle
     ? [.unsafeFlags(["-F", sparklePath, "-framework", "Sparkle", "-Xlinker", "-rpath",
                      "-Xlinker", "@executable_path/../Frameworks"]),
        .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", sparklePath], .when(configuration: .debug))] : []
 
 let package = Package(
-    name: "macSCP",
+    name: "retroSCP",
     defaultLocalization: "en",
     platforms: [.macOS(.v15)],
     products: [
-        .library(name: "macSCPCore", targets: ["macSCPCore"]),
-        .executable(name: "MacSCP", targets: ["MacSCPMain"]),
+        .library(name: "retroSCPCore", targets: ["retroSCPCore"]),
+        .executable(name: "retroSCP", targets: ["retroSCPMain"]),
     ],
     // Non-Apple dependencies use local sources. Official Apple packages use
     // exact versions and the committed root Package.resolved revision lock.
@@ -28,7 +28,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-nio-ssl.git", exact: "2.36.0"),
         .package(url: "https://github.com/apple/swift-log.git", exact: "1.15.0"),
         .package(url: "https://github.com/apple/swift-collections.git", exact: "1.6.0"),
-        // Original Citadel/Joannis sources with only MacSCP-required adaptations.
+        // Original Citadel/Joannis sources with only retroSCP-required adaptations.
         // These directories are compiled directly; there is no patch replay step.
         .package(path: "Vendor/citadel"),
         .package(path: "Vendor/swift-nio-ssh"),
@@ -39,7 +39,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "macSCPCore",
+            name: "retroSCPCore",
             dependencies: [
                 .product(name: "Citadel", package: "Citadel"),
                 .product(name: "Logging", package: "swift-log"),
@@ -68,20 +68,20 @@ let package = Package(
                 .process("Resources/ro.lproj"),
                 .process("Resources/it.lproj"),
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)] + (storeBuild ? [.define("MACSCP_APP_STORE")] : [])
+            swiftSettings: [.swiftLanguageMode(.v6)] + (storeBuild ? [.define("RETROSCP_APP_STORE")] : [])
         ),
         .target(
-            name: "MacSCPAppKit",
+            name: "retroSCPAppKit",
             dependencies: [
-                "macSCPCore",
+                "retroSCPCore",
             ],
             resources: [.process("Resources")],
             swiftSettings: appSettings,
             linkerSettings: sparkleLinkSettings
         ),
         .executableTarget(
-            name: "MacSCPMain",
-            dependencies: ["MacSCPAppKit", "macSCPCore"],
+            name: "retroSCPMain",
+            dependencies: ["retroSCPAppKit", "retroSCPCore"],
             swiftSettings: appSettings
         ),
         // Shared by both test targets, which cannot share a source file
@@ -89,33 +89,33 @@ let package = Package(
         // no test library, so it is a plain target; the two test targets
         // depend on it.
         .target(
-            name: "MacSCPTestSupport",
+            name: "retroSCPTestSupport",
             dependencies: [
                 // `AwaitCancellably.swift` awaits an `EventLoopFuture`
                 // through `whenComplete` under a `NIOLockedValueBox`
                 // instead of the cancellation-blind `EventLoopFuture.get()`
                 // (docs/BACKLOG.md, "Wall-clock ceilings still in the
                 // tree"). Both test targets already carried NIOCore
-                // transitively through `macSCPCore`; this is the first
+                // transitively through `retroSCPCore`; this is the first
                 // direct use from a plain (non-test) target.
                 .product(name: "NIOCore", package: "swift-nio"),
                 .product(name: "NIOConcurrencyHelpers", package: "swift-nio"),
             ],
-            path: "Tests/MacSCPTestSupport",
+            path: "Tests/retroSCPTestSupport",
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
-            name: "macSCPAppKitTests",
-            dependencies: ["MacSCPAppKit", "MacSCPTestSupport"],
+            name: "retroSCPAppKitTests",
+            dependencies: ["retroSCPAppKit", "retroSCPTestSupport"],
             swiftSettings: appSettings
         ),
         .testTarget(
-            name: "macSCPCoreTests",
+            name: "retroSCPCoreTests",
             dependencies: [
                 .product(name: "Citadel", package: "Citadel"),
                 .product(name: "NIOEmbedded", package: "swift-nio"),
-                "macSCPCore",
-                "MacSCPTestSupport",
+                "retroSCPCore",
+                "retroSCPTestSupport",
                 .product(name: "NIOSSL", package: "swift-nio-ssl"),
                 .product(name: "Logging", package: "swift-log"),
                 .product(name: "Crypto", package: "swift-crypto"),

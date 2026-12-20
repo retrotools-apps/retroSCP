@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class SparkleKeyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.scratch = tempfile.TemporaryDirectory(prefix="macscp-key-check-")
+        cls.scratch = tempfile.TemporaryDirectory(prefix="retroscp-key-check-")
         cls.addClassCleanup(cls.scratch.cleanup)
         cls.root = Path(cls.scratch.name)
         cls.binary = cls.root / "verify-key"
@@ -29,7 +29,7 @@ class SparkleKeyTests(unittest.TestCase):
             "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")).decode())
 
     def check(self, value, public=None):
-        env = dict(os.environ, MACSCP_SPARKLE_PRIVATE_KEY=value)
+        env = dict(os.environ, RETROSCP_SPARKLE_PRIVATE_KEY=value)
         result = subprocess.run([str(self.binary), str(public or self.public)],
                                 env=env, capture_output=True, text=True)
         self.assertTrue(not value.strip() or value.strip() not in result.stdout + result.stderr)

@@ -4,32 +4,32 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="An open-source SFTP, S3 and WebDAV client for macOS. Transfer files, edit remote documents in your Mac apps, and manage SSH port forwarding and SOCKS5 tunnels.">
-<title>MacSCP — SFTP, S3, WebDAV and SSH tunnels for macOS · retroTools</title>
+<title>retroSCP — SFTP, S3, WebDAV and SSH tunnels for macOS · retroTools</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="macscp.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="retroscp.css">
 <meta name="google-site-verification" content="p1cGJkXF_bga7NtXfJ41IDm2zVj3asbsppiYto5jiM0" />
 </head>
 <body class="product-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner wrap">
-<a class="brand" href="#" aria-label="MacSCP overview by retroTools"><span class="wordmark"><span class="chevron" aria-hidden="true"></span><span class="word">retroTools</span><span class="underscore" aria-hidden="true"></span></span></a>
+<a class="brand" href="#" aria-label="retroSCP overview by retroTools"><span class="wordmark"><span class="chevron" aria-hidden="true"></span><span class="word">retroTools</span><span class="underscore" aria-hidden="true"></span></span></a>
 <nav aria-label="Main navigation"><a href="#workflows">Files</a><a href="#connections">Connections</a><a href="#tunnels">Tunnels</a><a href="guide.html">User guide</a><a href="#download">Download</a></nav>
 </div></header>
 <main id="main">
 <section class="product-overview" aria-labelledby="hero-title"><div class="overview-layout wrap">
-<div class="overview-copy"><div class="product-name"><img src="assets/macscp.svg" width="56" height="56" alt=""><h1 id="hero-title">MacSCP</h1></div>
+<div class="overview-copy"><div class="product-name"><img src="assets/retroscp.svg" width="56" height="56" alt=""><h1 id="hero-title">retroSCP</h1></div>
 <p class="product-description">File transfers and<br> SSH tunnels for macOS.</p>
-<p class="product-summary">Browse local and remote folders, transfer files and edit them in your Mac applications. MacSCP supports SFTP, S3-compatible storage and WebDAV.</p>
-<div class="product-actions"><a class="download-button" href="https://github.com/retrotools-apps/MacSCP/releases/latest">Download MacSCP</a><a class="plain-link" href="guide.html">User guide</a></div>
+<p class="product-summary">Browse local and remote folders, transfer files and edit them in your Mac applications. retroSCP supports SFTP, S3-compatible storage and WebDAV.</p>
+<div class="product-actions"><a class="download-button" href="https://github.com/retrotools-apps/retroSCP/releases/latest">Download retroSCP</a><a class="plain-link" href="guide.html">User guide</a></div>
 <p class="product-requirements">macOS 15+ · Apple Silicon &amp; Intel<br>Open source · <a href="license.html">GPLv3 or later</a></p></div>
-<figure class="application-figure opening-figure"><a href="assets/screenshots/workspace-light.webp" aria-label="Open the full-size file browser screenshot"><img src="assets/screenshots/workspace-light.webp" width="1250" height="712" alt="MacSCP with saved connections and local and remote file panes" fetchpriority="high"></a><figcaption>Local and remote folders · Demonstration data</figcaption></figure>
+<figure class="application-figure opening-figure"><a href="assets/screenshots/workspace-light.webp" aria-label="Open the full-size file browser screenshot"><img src="assets/screenshots/workspace-light.webp" width="1250" height="712" alt="retroSCP with saved connections and local and remote file panes" fetchpriority="high"></a><figcaption>Local and remote folders · Demonstration data</figcaption></figure>
 </div></section>
 
 <section id="workflows" class="feature-section wrap">
 <div class="section-heading"><h2>Files and remote editing</h2><a class="plain-link" href="guide.html#files">File operations in the guide</a></div>
 <div class="file-features">
 <article><h3>File transfers</h3><p>Drag files and folders between panes, follow the transfer queue and cancel work when needed. When a file already exists, overwrite it, skip the transfer or save the incoming file under another name.</p></article>
-<article><h3>Remote editing</h3><p>Assign a Mac application to each file extension, including documents and spreadsheets. MacSCP opens a local copy and uploads saved changes to the original remote path.</p></article>
+<article><h3>Remote editing</h3><p>Assign a Mac application to each file extension, including documents and spreadsheets. retroSCP opens a local copy and uploads saved changes to the original remote path.</p></article>
 <article><h3>Large and binary files</h3><p>The SFTP viewer reads files in sections, with scrolling, search and hexadecimal display. The separate built-in editor supports UTF-8 text up to 8 MiB.</p></article>
 <article><h3>Remote-to-remote copies</h3><p>Pair two SFTP sessions to transfer files through your Mac. Sessions with the same endpoint, account and SSH route can copy on the server using a POSIX shell and <code>cp</code>.</p></article>
 </div>
@@ -38,7 +38,7 @@
 <section id="connections" class="connections-section wrap">
 <figure class="application-figure"><a href="assets/screenshots/connections-dark.webp" aria-label="Open the full-size saved connections screenshot"><img src="assets/screenshots/connections-dark.webp" width="1250" height="712" loading="lazy" alt="Saved connections arranged in groups with individual icons and colors"></a><figcaption>Connection groups · Fictional servers and accounts</figcaption></figure>
 <div class="connections-copy"><h2>Saved connections</h2><p>Organize servers in nested groups, reuse login sets and choose icons and colors. Import OpenSSH, Cyberduck or WinSCP configurations, then review the settings before connecting.</p>
-<div class="terminal-note"><h3>SSH in your terminal</h3><p>Open a saved SSH connection in Terminal, iTerm or another configured terminal. MacSCP prepares the system OpenSSH command; the terminal uses its own connection.</p></div>
+<div class="terminal-note"><h3>SSH in your terminal</h3><p>Open a saved SSH connection in Terminal, iTerm or another configured terminal. retroSCP prepares the system OpenSSH command; the terminal uses its own connection.</p></div>
 <a class="plain-link" href="guide.html#connections">Connection setup</a></div>
 </section>
 
@@ -53,7 +53,7 @@
 </div></section>
 
 <section id="trust" class="security-section"><div class="security-layout wrap">
-<div class="security-heading"><h2>Security and<br> local data</h2><p>Unknown SSH host keys require confirmation. A changed key stops the connection.</p><div class="security-links"><a class="plain-link" href="https://github.com/retrotools-apps/MacSCP/security/policy">Security policy</a><a class="plain-link" href="privacy.html">Privacy policy</a></div></div>
+<div class="security-heading"><h2>Security and<br> local data</h2><p>Unknown SSH host keys require confirmation. A changed key stops the connection.</p><div class="security-links"><a class="plain-link" href="https://github.com/retrotools-apps/retroSCP/security/policy">Security policy</a><a class="plain-link" href="privacy.html">Privacy policy</a></div></div>
 <div class="security-facts">
 <article><h3>Credentials</h3><p>Saved passwords and passphrases use macOS Keychain. Exports can include secrets or private keys; review the encryption options before sharing.</p></article>
 <article><h3>Network requests</h3><p>No analytics or advertising tracking. Update checks contact GitHub; optional public-IP lookup contacts external services from your server.</p></article>
@@ -63,12 +63,12 @@
 </div></section>
 
 <section id="download" class="download-section wrap">
-<div class="installation"><h2>Download MacSCP</h2><p>Open the DMG and drag MacSCP into Applications. Choose the package marked notarized.</p><a class="download-button" href="https://github.com/retrotools-apps/MacSCP/releases/latest">Latest release</a><p class="update-note">GitHub installations use signed Sparkle updates and ask before installation and relaunch.</p></div>
+<div class="installation"><h2>Download retroSCP</h2><p>Open the DMG and drag retroSCP into Applications. Choose the package marked notarized.</p><a class="download-button" href="https://github.com/retrotools-apps/retroSCP/releases/latest">Latest release</a><p class="update-note">GitHub installations use signed Sparkle updates and ask before installation and relaunch.</p></div>
 <div id="documentation" class="resource-list">
 <a href="guide.html"><strong>User guide</strong><span>Connections, files, terminals and tunnels</span></a>
 <a href="changelog.html"><strong>Release notes</strong><span>Changes and fixes by version</span></a>
-<a href="https://github.com/retrotools-apps/MacSCP"><strong>Source code</strong><span>Build instructions and contributions</span></a>
-<a href="https://github.com/retrotools-apps/MacSCP/releases"><strong>Release history</strong><span>Packages and build provenance</span></a>
+<a href="https://github.com/retrotools-apps/retroSCP"><strong>Source code</strong><span>Build instructions and contributions</span></a>
+<a href="https://github.com/retrotools-apps/retroSCP/releases"><strong>Release history</strong><span>Packages and build provenance</span></a>
 </div>
 </section>
 

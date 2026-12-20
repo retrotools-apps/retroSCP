@@ -1,5 +1,5 @@
-<svg width="1024" height="1024" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MacSCP: a padlock between two chevrons">
-  <title>MacSCP secure connections</title>
+<svg width="1024" height="1024" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="retroSCP: a padlock between two chevrons">
+  <title>retroSCP secure connections</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.75" y2="1">
       <stop offset="0" stop-color="#587078"/>

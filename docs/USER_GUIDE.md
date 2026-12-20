@@ -1,6 +1,6 @@
-# MacSCP user guide
+# retroSCP user guide
 
-Use MacSCP to browse remote files, transfer documents and manage SSH tunnels.
+Use retroSCP to browse remote files, transfer documents and manage SSH tunnels.
 It requires macOS 15 or later and runs on Apple Silicon and Intel Macs.
 The interface is available in seven languages. This guide uses the English
 names of buttons and menus.
@@ -13,7 +13,7 @@ names of buttons and menus.
 4. Scroll to the end of the form to find **Save connection**, which is on by
    default. Directly below the switch, you can
    edit the session name, choose a group, and set the icon and its color.
-   The name follows the host until you edit it. If that name is taken, MacSCP
+   The name follows the host until you edit it. If that name is taken, retroSCP
    suggests a free name.
 5. Choose **Connect** to connect and save the session after a successful login,
    or **Save** to keep it without connecting. For a one-time connection, turn
@@ -24,18 +24,18 @@ password, private key or local SSH agent; passwords and key passphrases remain
 in macOS Keychain. A connection can still use its own credentials when sharing
 is not appropriate.
 
-The first time you connect to an SSH server, MacSCP asks you to confirm its
+The first time you connect to an SSH server, retroSCP asks you to confirm its
 host key. Check the fingerprint with the server administrator before accepting.
-If a previously saved key has changed, MacSCP stops the connection. Verify why
+If a previously saved key has changed, retroSCP stops the connection. Verify why
 it changed before updating the saved key.
 
 To reuse connections from another client, open the **Sessions** menu and choose
 the appropriate import action. You can import supported OpenSSH configuration
-entries, Cyberduck SFTP/S3 bookmarks, WinSCP INI files and MacSCP exports.
+entries, Cyberduck SFTP/S3 bookmarks, WinSCP INI files and retroSCP exports.
 Review the imported settings before connecting: some options from other clients
 are not supported.
 
-MacSCP export and Share both create a `.macscp` file. Exports may include
+retroSCP export and Share both create a `.retroscp` file. Exports may include
 connections, nested groups, tunnels and login sets; Share removes login
 identities and secrets. When an imported item already exists, choose whether
 to replace it, keep the local item or import a renamed copy. The choice can be
@@ -99,13 +99,13 @@ windows, so you can keep a document open while switching tabs.
 - Press **⌘S** to save changes in the editor.
 - In the viewer, press **⌘F** to search, then **⌘G** or **⇧⌘G** to move between matches.
 - Press **⌘W** to close the document window. If it contains unsaved edits,
-  MacSCP asks before discarding them.
+  retroSCP asks before discarding them.
 
 Save your edits before disconnecting: disconnecting a session closes its viewer
 and editor windows. In **Settings → Open With**, choose a default external
 application or associate file extensions with different applications. This path
 is not limited to text: any regular remote file can be opened in the configured
-Mac application, including documents, spreadsheets and presentations. MacSCP
+Mac application, including documents, spreadsheets and presentations. retroSCP
 downloads a temporary copy and uploads saved changes back to the original remote
 path.
 
@@ -123,7 +123,7 @@ check the displayed checksum type before comparing values.
 
 The paired header shows the copy route. Between different servers, files pass
 through your Mac. When both panes use the same SSH server, account and connection
-route, MacSCP can copy directly on that server. Direct copies require a POSIX
+route, retroSCP can copy directly on that server. Direct copies require a POSIX
 shell with `cp`; if the server cannot perform the operation, the copy fails.
 Using the same jump host for two different servers does not enable a direct copy.
 Different host aliases are not automatically treated as the same server.
@@ -135,7 +135,7 @@ being sent to it. You cannot copy a file onto itself or a folder into itself.
 ## Open an SSH terminal
 
 With an SSH connection selected, click **SSH** or press **⌘T**.
-MacSCP opens the terminal application configured in Settings, such as Terminal
+retroSCP opens the terminal application configured in Settings, such as Terminal
 or iTerm. It builds the system OpenSSH command from the selected saved
 connection, including the endpoint, supported jump or gateway route, key or
 agent choice, and available password or key-passphrase credentials. The terminal
@@ -178,7 +178,7 @@ or delete it. Renaming leaves a running tunnel active. Saving changes in the
 editor stops the tunnel; start it again to apply the new settings.
 
 Duplicating opens a new tunnel for you to review before saving. Automatic start
-is disabled on the copy. For local tunnels, MacSCP suggests a free port; for
+is disabled on the copy. For local tunnels, retroSCP suggests a free port; for
 remote forwarding, choose another remote listening port yourself.
 Deleting a tunnel asks for confirmation and stops it.
 
@@ -191,18 +191,18 @@ For a local or SOCKS tunnel, you can also open **… → Free port and restart�
 Review the listed application names and process IDs before confirming. This
 action terminates those processes, forcibly if necessary, and their unsaved
 work may be lost. macOS asks for administrator authorization when needed.
-MacSCP restarts the tunnel only after successfully freeing the port.
+retroSCP restarts the tunnel only after successfully freeing the port.
 This action cannot free a port on a remote server.
 
 ### Start tunnels automatically
 
-In **Settings → Startup**, choose whether to open MacSCP at login, restore
+In **Settings → Startup**, choose whether to open retroSCP at login, restore
 windows or start configured tunnels. Restored file tabs are disconnected until
 you connect them. Configure automatic reconnection separately for each tunnel.
 The menu bar icon also provides tunnel status and start/stop actions.
 
-To bring MacSCP back to the foreground, click its Dock icon or choose
-**Show MacSCP** from the menu bar icon. This also restores a minimized window.
+To bring retroSCP back to the foreground, click its Dock icon or choose
+**Show retroSCP** from the menu bar icon. This also restores a minimized window.
 If all main windows have been closed, the same actions open a new window;
 previously closed file connections remain disconnected.
 
@@ -255,22 +255,22 @@ and logs first: they can include server names and paths. Never share passwords
 or private keys. Diagnostic logging is disabled by default and can be enabled
 in Settings when troubleshooting.
 
-## Keep MacSCP up to date
+## Keep retroSCP up to date
 
 For GitHub installations, open **Settings → General → Updates** or choose
-**Check for Updates** from the application menu. MacSCP asks before installing
+**Check for Updates** from the application menu. retroSCP asks before installing
 an update and relaunching. If automatic updates are unavailable, download a
-package from [GitHub Releases](https://github.com/retrotools-apps/MacSCP/releases).
+package from [GitHub Releases](https://github.com/retrotools-apps/retroSCP/releases).
 Choose the installer marked **notarized** for Developer ID signing and Apple
 notarization. Legacy ad-hoc packages may require per-application approval on
 first launch; the release notes identify each package's signing status.
 
-Mac App Store installations are updated through the Store. If you built MacSCP
+Mac App Store installations are updated through the Store. If you built retroSCP
 from source, rebuild it to update, or install a GitHub package.
 
 ## Compatibility and help
 
-MacSCP supports SFTP over SSH, S3-compatible storage and WebDAV. FTP, SMB and AFP
+retroSCP supports SFTP over SSH, S3-compatible storage and WebDAV. FTP, SMB and AFP
 are not supported. SSH connections can use one SSH relay and supported TLS
 transport settings. TLS changes the transport to the SSH destination; ProxyJump
 authenticates to an intermediate SSH server. Multi-hop jump chains are not
@@ -282,7 +282,7 @@ IPv4 only.
 When exporting saved connections, follow the export dialog's encryption options
 to protect credentials. WinSCP export requires a master password.
 
-Report ordinary bugs through [GitHub Issues](https://github.com/retrotools-apps/MacSCP/issues).
-Include the MacSCP version and steps to reproduce the problem, with sensitive
+Report ordinary bugs through [GitHub Issues](https://github.com/retrotools-apps/retroSCP/issues).
+Include the retroSCP version and steps to reproduce the problem, with sensitive
 information removed. For a suspected vulnerability, follow the
 [security policy](../SECURITY.md).

@@ -26,7 +26,7 @@ esac
 
 OUT_FILE="THIRD_PARTY_NOTICES.md"
 PDF_FILE="output/pdf/THIRD_PARTY_NOTICES.pdf"
-PAYLOAD_FILE="$(mktemp -t macscp-notices-payload)"
+PAYLOAD_FILE="$(mktemp -t retroscp-notices-payload)"
 trap 'rm -f "$PAYLOAD_FILE"' EXIT
 mkdir -p .build/notices-module-cache
 
@@ -206,7 +206,7 @@ entries.append({
     "licence_files": licence_files,
     "licence_name": guess_licence_name(licence_files),
 })
-with open(os.path.join(repo_root, "Sources", "MacSCPAppKit", "Resources", "ApplicationLogos.json"), encoding="utf-8") as source:
+with open(os.path.join(repo_root, "Sources", "retroSCPAppKit", "Resources", "ApplicationLogos.json"), encoding="utf-8") as source:
     icon_sources = json.load(source)
 icon_licences = []
 for name in ["simple-icons-CC0.txt"] + sorted(name for name in os.listdir(os.path.join(repo_root, "licenses"))
@@ -223,7 +223,7 @@ entries.append({
     "licence_files": icon_licences,
     "licence_name": "CC0-1.0; source-logo terms included below",
 })
-with open(os.path.join(repo_root, "Sources", "MacSCPAppKit", "Resources", "TablerOutline.json"), encoding="utf-8") as source:
+with open(os.path.join(repo_root, "Sources", "retroSCPAppKit", "Resources", "TablerOutline.json"), encoding="utf-8") as source:
     tabler_source = json.load(source)
 entries.append({
     "identity": "tabler-icons",

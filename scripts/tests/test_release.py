@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class GitHubReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.work = tempfile.TemporaryDirectory(prefix="macscp-github-release-")
+        self.work = tempfile.TemporaryDirectory(prefix="retroscp-github-release-")
         self.addCleanup(self.work.cleanup)
         self.root = Path(self.work.name)
         (self.root / "scripts").mkdir()
@@ -21,7 +21,7 @@ class GitHubReleaseTests(unittest.TestCase):
         (self.root / ".gitignore").write_text("dist/\n.build/\nrelease.log\n")
         for name in ("release", "release-notes", "generate-appcast"):
             shutil.copyfile(ROOT / "scripts" / name, self.root / "scripts" / name)
-        self.tool(self.root / "scripts/package-app", "mkdir -p .build dist/MacSCP.app\nprintf 'package\\n' >> \"$RELEASE_TEST_LOG\"")
+        self.tool(self.root / "scripts/package-app", "mkdir -p .build dist/retroSCP.app\nprintf 'package\\n' >> \"$RELEASE_TEST_LOG\"")
         self.tool(self.root / "scripts/sign-app", "printf 'sign %s\\n' \"$*\" >> \"$RELEASE_TEST_LOG\"")
         self.tool(self.root / "tools/codesign", "printf 'verify\\n' >> \"$RELEASE_TEST_LOG\"\nexit \"${RELEASE_TEST_VERIFY_FAILURE:-0}\"")
         self.tool(self.root / "tools/ditto", "mkdir -p \"$2\"")
@@ -30,7 +30,7 @@ class GitHubReleaseTests(unittest.TestCase):
         self.env = dict(os.environ, PATH=str(self.root / "tools") + os.pathsep + os.environ["PATH"],
                         RELEASE_TEST_LOG=str(self.log))
         for name in list(self.env):
-            if name.startswith(("MACSCP_", "APPLE_", "MACOS_CERTIFICATE")):
+            if name.startswith(("RETROSCP_", "APPLE_", "MACOS_CERTIFICATE")):
                 del self.env[name]
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
@@ -60,7 +60,7 @@ class GitHubReleaseTests(unittest.TestCase):
         self.assertFalse(self.log.exists())
 
     def test_existing_release_is_not_overwritten(self):
-        path = self.root / "dist/MacSCP-1.0.0.dmg"
+        path = self.root / "dist/retroSCP-1.0.0.dmg"
         path.parent.mkdir()
         path.write_bytes(b"Original fixture")
         self.assertNotEqual(self.release().returncode, 0)
@@ -70,18 +70,18 @@ class GitHubReleaseTests(unittest.TestCase):
     def test_failed_app_verification_prevents_dmg_creation(self):
         self.env["RELEASE_TEST_VERIFY_FAILURE"] = "1"
         self.assertNotEqual(self.release().returncode, 0)
-        self.assertFalse((self.root / "dist/MacSCP-1.0.0.dmg").exists())
+        self.assertFalse((self.root / "dist/retroSCP-1.0.0.dmg").exists())
 
     def test_signing_tool_diagnostics_cannot_disclose_a_malformed_secret(self):
         (self.root / "dist").mkdir()
         (self.root / ".build").mkdir()
-        (self.root / "dist/MacSCP-1.0.0.dmg").write_bytes(b"Archive fixture")
+        (self.root / "dist/retroSCP-1.0.0.dmg").write_bytes(b"Archive fixture")
         tool = self.root / ".build/sparkle/Build/Products/Release/generate_appcast"
         tool.parent.mkdir(parents=True)
-        self.tool(tool, 'printf "%s" "$MACSCP_SPARKLE_PRIVATE_KEY"\nprintf "%s" "$MACSCP_SPARKLE_PRIVATE_KEY" >&2\nexit 1')
+        self.tool(tool, 'printf "%s" "$RETROSCP_SPARKLE_PRIVATE_KEY"\nprintf "%s" "$RETROSCP_SPARKLE_PRIVATE_KEY" >&2\nexit 1')
         self.tool(self.root / "tools/swift", "exit 0")
         value = "Disposable malformed fixture"
-        self.env["MACSCP_SPARKLE_PRIVATE_KEY"] = value
+        self.env["RETROSCP_SPARKLE_PRIVATE_KEY"] = value
         result = subprocess.run(["/bin/bash", "scripts/generate-appcast"], cwd=self.root,
                                 env=self.env, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

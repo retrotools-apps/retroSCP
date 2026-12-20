@@ -131,7 +131,7 @@ Review sources: [Citadel](https://github.com/orlandos-nl/Citadel),
 
 ## Source review — 2026-10-20
 
-MacSCP compiles directly from versioned source directories. Adaptations are
+retroSCP compiles directly from versioned source directories. Adaptations are
 permanent edits in those directories, not additional dependencies or patch
 artifacts. Notices identify the original source version and retain its license.
 
@@ -146,14 +146,14 @@ the official-Apple vendoring exemption. Both dependencies are compiled from
 the local reviewed sources. Source versions describe the imported bases,
 not unmodified snapshots.
 
-## Citadel: adaptations required by MacSCP
+## Citadel: adaptations required by retroSCP
 
 - `MacSCPECDSAKeyReader.swift` reads the P-256/P-384/P-521 OpenSSH keys selected
   by `SSHPrivateKeyLoader`, using the original container and bcrypt reader.
   It checks curve, point, scalar width/sign and private/public consistency.
   No additional Data-based initializer or key-type mismatch API is introduced.
 - `MacSCPRSAAuthentication.swift` implements file-key RSA/SHA-2 authentication.
-  It has no SHA-1 fallback option; the existing MacSCP loader tests pin both
+  It has no SHA-1 fallback option; the existing retroSCP loader tests pin both
   authentication offers and their `ssh-rsa` blob format.
 - TLS gateway prehandlers are installed before SSH in `ClientSession.swift`.
   SFTP logging remains disabled.
@@ -166,9 +166,9 @@ not unmodified snapshots.
 The original OpenSSH key container and certificate files have been restored
 apart from the three key-type enum cases needed by the local ECDSA reader.
 The inherited RSA/ECDSA implementation files and their three additional test files
-are not retained. MacSCP's own key-loading/authentication tests remain.
+are not retained. retroSCP's own key-loading/authentication tests remain.
 
-## NIOSSH: adaptations required by MacSCP
+## NIOSSH: adaptations required by retroSCP
 
 - Local RSA host-key and ssh-agent/file-key adapters require distinct key-blob,
   host-key negotiation and user-authentication names (RFC 8332). The changes
@@ -179,7 +179,7 @@ are not retained. MacSCP's own key-loading/authentication tests remain.
 - Buffer reservations are compatible with the pinned NIO version and channel
   close handling avoids window updates after close.
 - The optional AES-GCM sealed-box optimization has been removed. The existing
-  Joannis custom-key API supplies the extensibility used by MacSCP.
+  Joannis custom-key API supplies the extensibility used by retroSCP.
 
 ## Compiler compatibility — 2026-10-20
 

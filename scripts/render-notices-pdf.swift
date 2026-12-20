@@ -67,8 +67,8 @@ func attributes(size: CGFloat, bold: Bool = false, monospaced: Bool = false) -> 
     return [.font: font, .foregroundColor: NSColor.black, .paragraphStyle: paragraph]
 }
 
-let cover = NSMutableAttributedString(string: "MacSCP\nThird-party licenses\n\n", attributes: attributes(size: 26, bold: true))
-cover.append(NSAttributedString(string: "Copyright notices and license terms for software included in MacSCP.\n\n", attributes: attributes(size: 11)))
+let cover = NSMutableAttributedString(string: "retroSCP\nThird-party licenses\n\n", attributes: attributes(size: 26, bold: true))
+cover.append(NSAttributedString(string: "Copyright notices and license terms for software included in retroSCP.\n\n", attributes: attributes(size: 11)))
 for entry in entries {
     cover.append(NSAttributedString(string: "\(entry.identity)  |  \(entry.version)\n", attributes: attributes(size: 11, bold: true)))
     cover.append(NSAttributedString(string: entry.location.replacingOccurrences(of: ".git", with: "") + "\n", attributes: attributes(size: 9)))
@@ -117,8 +117,8 @@ for entry in entries {
 }
 
 var mediaBox = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
-let metadata: [CFString: Any] = [kCGPDFContextTitle: "MacSCP - Third-party licenses",
-    kCGPDFContextCreator: "MacSCP", kCGPDFContextSubject: fingerprint]
+let metadata: [CFString: Any] = [kCGPDFContextTitle: "retroSCP - Third-party licenses",
+    kCGPDFContextCreator: "retroSCP", kCGPDFContextSubject: fingerprint]
 guard let context = CGContext(output as CFURL, mediaBox: &mediaBox, metadata as CFDictionary) else {
     fatalError("Cannot create PDF")
 }
@@ -136,7 +136,7 @@ for (title, section) in sections {
         let visible = CTFrameGetVisibleStringRange(frame)
         guard visible.length > 0 else { fatalError("PDF pagination made no progress") }
         CTFrameDraw(frame, context)
-        let footer = NSAttributedString(string: "MacSCP - Third-party licenses                                      \(pageNumber)", attributes: attributes(size: 8))
+        let footer = NSAttributedString(string: "retroSCP - Third-party licenses                                      \(pageNumber)", attributes: attributes(size: 8))
         context.textPosition = CGPoint(x: 48, y: 28)
         CTLineDraw(CTLineCreateWithAttributedString(footer), context)
         context.endPDFPage()
@@ -156,7 +156,7 @@ guard let document = PDFDocument(url: output), document.outlineRoot?.numberOfChi
 
 // Verify all source license text survived pagination and Unicode extraction.
 let extracted = normalized((document.string ?? "").replacingOccurrences(
-    of: "MacSCP - Third-party licenses\\s+\\d+", with: "", options: .regularExpression))
+    of: "retroSCP - Third-party licenses\\s+\\d+", with: "", options: .regularExpression))
 for entry in entries {
     for file in entry.licence_files {
         // Footers interrupt text spanning pages, so compare each original

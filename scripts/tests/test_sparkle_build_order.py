@@ -12,7 +12,7 @@ SCRIPT = ROOT / "scripts/check-sparkle-build-order"
 
 class SparkleBuildOrderTests(unittest.TestCase):
     def setUp(self):
-        self.scratch = tempfile.TemporaryDirectory(prefix="macscp-sparkle-build-")
+        self.scratch = tempfile.TemporaryDirectory(prefix="retroscp-sparkle-build-")
         self.addCleanup(self.scratch.cleanup)
         self.appcast = Path(self.scratch.name) / "appcast.xml"
         self.appcast.write_text(

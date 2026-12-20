@@ -21,8 +21,8 @@ class SparkleUpdatesTests(unittest.TestCase):
         manifest = (ROOT / "Package.swift").read_text()
         self.assertIn('let withSparkle = !storeBuild', manifest)
         package = (ROOT / "scripts/package-app").read_text()
-        self.assertIn("-DMACSCP_APP_STORE", package)
-        self.assertIn('unset MACSCP_ENABLE_SPARKLE', package)
+        self.assertIn("-DRETROSCP_APP_STORE", package)
+        self.assertIn('unset RETROSCP_ENABLE_SPARKLE', package)
         self.assertIn('test ! -e "$APP/Contents/Frameworks/Sparkle.framework"', package)
         self.assertIn('otool -L', package)
 
@@ -58,11 +58,11 @@ class SparkleUpdatesTests(unittest.TestCase):
         self.assertIn("dist/appcast.xml", workflow)
         self.assertIn("github.run_number", workflow)
         self.assertIn("scripts/check-sparkle-build-order", workflow)
-        self.assertIn("MACSCP_BUILD: ${{ needs.resolve.outputs.build }}", workflow)
+        self.assertIn("RETROSCP_BUILD: ${{ needs.resolve.outputs.build }}", workflow)
         build_step = workflow.split("- name: Build, Developer ID sign and notarize GitHub DMG\n", 1)[1].split("\n      - name:", 1)[0]
         sign_step = workflow.split("- name: Sign Sparkle appcast\n", 1)[1].split("\n      - name:", 1)[0]
-        self.assertNotIn("MACSCP_SPARKLE_PRIVATE_KEY", build_step)
-        self.assertIn("MACSCP_SPARKLE_PRIVATE_KEY", sign_step)
+        self.assertNotIn("RETROSCP_SPARKLE_PRIVATE_KEY", build_step)
+        self.assertIn("RETROSCP_SPARKLE_PRIVATE_KEY", sign_step)
         self.assertIn("scripts/sign-app --developer-id", build_step)
         self.assertIn("xcrun notarytool submit", build_step)
         self.assertIn("xcrun stapler staple", build_step)

@@ -2,12 +2,12 @@ import CryptoKit
 import Foundation
 
 // Validate configuration before compiling the app. Never print secret input.
-let text = ProcessInfo.processInfo.environment["MACSCP_SPARKLE_PRIVATE_KEY", default: ""]
+let text = ProcessInfo.processInfo.environment["RETROSCP_SPARKLE_PRIVATE_KEY", default: ""]
     .trimmingCharacters(in: .whitespacesAndNewlines)
 let publicPath = CommandLine.arguments.dropFirst().first ?? "Resources/Sparkle-public-key.txt"
 do {
     guard let secret = Data(base64Encoded: text), [32, 96].contains(secret.count) else {
-        fputs("error: MACSCP_SPARKLE_PRIVATE_KEY must contain the Sparkle private-key export, not a filename or public key\n", stderr)
+        fputs("error: RETROSCP_SPARKLE_PRIVATE_KEY must contain the Sparkle private-key export, not a filename or public key\n", stderr)
         exit(1)
     }
     let expected = try String(contentsOfFile: publicPath, encoding: .utf8)

@@ -1,7 +1,7 @@
 {
   "policy": "network-development-os-services-protocols",
   "categories": {
-    "macscp-device-and-service-symbols": ["internetbox", "ghost-mascot", "esxi"],
+    "retroscp-device-and-service-symbols": ["internetbox", "ghost-mascot", "esxi"],
     "os-and-virtualization": [
       "almalinux",
       "alpinelinux",

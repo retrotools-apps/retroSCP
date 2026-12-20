@@ -1,4 +1,4 @@
-name: RetroTools MacSCP GitHub Release
+name: retroTools retroSCP GitHub Release
 
 on:
   workflow_dispatch:
@@ -96,14 +96,14 @@ jobs:
           BUILD: ${{ needs.resolve.outputs.build }}
           REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
           GH_TOKEN: ${{ github.token }}
-          MACSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
-          MACSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
-          MACSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
-          MACSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
-          MACSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
-          MACSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
-          MACSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
-          MACSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
+          RETROSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
+          RETROSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
+          RETROSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
+          RETROSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
+          RETROSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
+          RETROSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
+          RETROSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
+          RETROSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           test "$REPOSITORY_PRIVATE" = false
@@ -127,43 +127,43 @@ jobs:
           fi
       - name: Verify Sparkle key matches the application
         env:
-          MACSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
+          RETROSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
         run: |
           swift scripts/verify-sparkle-key.swift
       - name: Verify Developer ID and notarization credentials
         env:
-          MACSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
-          MACSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
-          MACSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
-          MACSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
-          MACSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
-          MACSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
-          MACSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
+          RETROSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
+          RETROSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
+          RETROSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
+          RETROSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
+          RETROSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
+          RETROSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
+          RETROSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
         run: |
           set -euo pipefail
           CERTIFICATE_PATH="$RUNNER_TEMP/developer-id.p12"
           NOTARY_KEY_PATH="$RUNNER_TEMP/notary-api-key.p8"
-          KEYCHAIN_PATH="$RUNNER_TEMP/macscp-preflight.keychain-db"
+          KEYCHAIN_PATH="$RUNNER_TEMP/retroscp-preflight.keychain-db"
           KEYCHAIN_PASSWORD="$(openssl rand -base64 48 | tr -d '\n')"
           cleanup() {
             security delete-keychain "$KEYCHAIN_PATH" >/dev/null 2>&1 || true
             rm -f "$CERTIFICATE_PATH" "$NOTARY_KEY_PATH"
           }
           trap cleanup EXIT
-          printf '%s' "$MACSCP_DEVELOPER_ID_P12_BASE64" | /usr/bin/base64 -D > "$CERTIFICATE_PATH"
+          printf '%s' "$RETROSCP_DEVELOPER_ID_P12_BASE64" | /usr/bin/base64 -D > "$CERTIFICATE_PATH"
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security import "$CERTIFICATE_PATH" -k "$KEYCHAIN_PATH" \
-            -P "$MACSCP_DEVELOPER_ID_P12_PASSWORD" -f pkcs12 \
+            -P "$RETROSCP_DEVELOPER_ID_P12_PASSWORD" -f pkcs12 \
             -T /usr/bin/codesign -T /usr/bin/security
           IDENTITIES="$(security find-identity -v -p codesigning "$KEYCHAIN_PATH")"
-          grep -Fq "$MACSCP_SIGN_IDENTITY" <<< "$IDENTITIES"
-          grep -Fq "$MACSCP_TEAM_ID" <<< "$IDENTITIES"
-          printf '%s' "$MACSCP_NOTARY_PRIVATE_KEY" > "$NOTARY_KEY_PATH"
+          grep -Fq "$RETROSCP_SIGN_IDENTITY" <<< "$IDENTITIES"
+          grep -Fq "$RETROSCP_TEAM_ID" <<< "$IDENTITIES"
+          printf '%s' "$RETROSCP_NOTARY_PRIVATE_KEY" > "$NOTARY_KEY_PATH"
           xcrun notarytool history \
             --key "$NOTARY_KEY_PATH" \
-            --key-id "$MACSCP_NOTARY_KEY_ID" \
-            --issuer "$MACSCP_NOTARY_ISSUER_ID" \
+            --key-id "$RETROSCP_NOTARY_KEY_ID" \
+            --issuer "$RETROSCP_NOTARY_ISSUER_ID" \
             --output-format json >/dev/null
 
   store:
@@ -172,7 +172,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 25
     env:
-      MACSCP_DISTRIBUTION: app-store
+      RETROSCP_DISTRIBUTION: app-store
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
@@ -183,10 +183,10 @@ jobs:
         run: |
           set -euo pipefail
           swift test --disable-automatic-resolution --filter 'AppUpdatePolicyTests|SparkleDistributionTests'
-          swift build --product MacSCP --disable-automatic-resolution
-          BIN="$(swift build --product MacSCP --show-bin-path)"
-          test -x "$BIN/MacSCP"
-          if otool -L "$BIN/MacSCP" | grep -Fq Sparkle; then
+          swift build --product retroSCP --disable-automatic-resolution
+          BIN="$(swift build --product retroSCP --show-bin-path)"
+          test -x "$BIN/retroSCP"
+          if otool -L "$BIN/retroSCP" | grep -Fq Sparkle; then
             echo '::error::Store executable links Sparkle'
             exit 1
           fi
@@ -198,10 +198,10 @@ jobs:
     timeout-minutes: 60
     environment: release
     env:
-      MACSCP_DISTRIBUTION: direct
-      MACSCP_BUILD: ${{ needs.resolve.outputs.build }}
-      MACSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
-      MACSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
+      RETROSCP_DISTRIBUTION: direct
+      RETROSCP_BUILD: ${{ needs.resolve.outputs.build }}
+      RETROSCP_SIGN_IDENTITY: ${{ secrets.MACSCP_SIGN_IDENTITY }}
+      RETROSCP_TEAM_ID: ${{ secrets.MACSCP_TEAM_ID }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
@@ -229,11 +229,11 @@ jobs:
         run: bash scripts/build-sparkle --tools
       - name: Exercise signing before the application build
         env:
-          MACSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
+          RETROSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
         run: |
           swift scripts/verify-sparkle-key.swift
-          printf 'MacSCP signing probe\n' > "$RUNNER_TEMP/signing-probe"
-          KEY_INPUT="$MACSCP_SPARKLE_PRIVATE_KEY"
+          printf 'retroSCP signing probe\n' > "$RUNNER_TEMP/signing-probe"
+          KEY_INPUT="$RETROSCP_SPARKLE_PRIVATE_KEY"
           KEY_INPUT="${KEY_INPUT#"${KEY_INPUT%%[![:space:]]*}"}"
           KEY_INPUT="${KEY_INPUT%"${KEY_INPUT##*[![:space:]]}"}"
           # Never print upstream diagnostics: malformed-key errors may echo input.
@@ -243,26 +243,26 @@ jobs:
             "$RUNNER_TEMP/signing-probe" "$RUNNER_TEMP/signing-probe.signature"
       - name: Run tests
         env:
-          MACSCP_ENABLE_SPARKLE: '1'
+          RETROSCP_ENABLE_SPARKLE: '1'
         run: swift test --disable-automatic-resolution --disable-dependency-cache
       - name: Build, Developer ID sign and notarize GitHub DMG
         env:
           TAG: ${{ needs.resolve.outputs.tag }}
-          MACSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
-          MACSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
-          MACSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
-          MACSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
-          MACSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
+          RETROSCP_DEVELOPER_ID_P12_BASE64: ${{ secrets.MACSCP_DEVELOPER_ID_P12_BASE64 }}
+          RETROSCP_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.MACSCP_DEVELOPER_ID_P12_PASSWORD }}
+          RETROSCP_NOTARY_PRIVATE_KEY: ${{ secrets.MACSCP_NOTARY_PRIVATE_KEY }}
+          RETROSCP_NOTARY_KEY_ID: ${{ secrets.MACSCP_NOTARY_KEY_ID }}
+          RETROSCP_NOTARY_ISSUER_ID: ${{ secrets.MACSCP_NOTARY_ISSUER_ID }}
         run: |
           set -euo pipefail
           VERSION="${TAG#v}"
-          APP="dist/MacSCP.app"
-          DMG="dist/MacSCP-${VERSION}.dmg"
+          APP="dist/retroSCP.app"
+          DMG="dist/retroSCP-${VERSION}.dmg"
           CERTIFICATE_PATH="$RUNNER_TEMP/developer-id.p12"
           NOTARY_KEY_PATH="$RUNNER_TEMP/notary-api-key.p8"
-          KEYCHAIN_PATH="$RUNNER_TEMP/macscp-signing.keychain-db"
+          KEYCHAIN_PATH="$RUNNER_TEMP/retroscp-signing.keychain-db"
           KEYCHAIN_PASSWORD="$(openssl rand -base64 48 | tr -d '\n')"
-          STAGING="$(mktemp -d "$RUNNER_TEMP/macscp-dmg.XXXXXX")"
+          STAGING="$(mktemp -d "$RUNNER_TEMP/retroscp-dmg.XXXXXX")"
           cleanup() {
             security delete-keychain "$KEYCHAIN_PATH" >/dev/null 2>&1 || true
             rm -f "$CERTIFICATE_PATH" "$NOTARY_KEY_PATH"
@@ -270,13 +270,13 @@ jobs:
           }
           trap cleanup EXIT
 
-          MACSCP_VERSION="$VERSION" scripts/package-app
-          printf '%s' "$MACSCP_DEVELOPER_ID_P12_BASE64" | /usr/bin/base64 -D > "$CERTIFICATE_PATH"
+          RETROSCP_VERSION="$VERSION" scripts/package-app
+          printf '%s' "$RETROSCP_DEVELOPER_ID_P12_BASE64" | /usr/bin/base64 -D > "$CERTIFICATE_PATH"
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security import "$CERTIFICATE_PATH" -k "$KEYCHAIN_PATH" \
-            -P "$MACSCP_DEVELOPER_ID_P12_PASSWORD" -f pkcs12 \
+            -P "$RETROSCP_DEVELOPER_ID_P12_PASSWORD" -f pkcs12 \
             -T /usr/bin/codesign -T /usr/bin/security
           security set-key-partition-list -S apple-tool:,apple:,codesign: \
             -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
@@ -284,16 +284,16 @@ jobs:
           bash scripts/sign-app --developer-id "$APP"
           codesign --verify --deep --strict --verbose=2 "$APP"
 
-          ditto "$APP" "$STAGING/MacSCP.app"
+          ditto "$APP" "$STAGING/retroSCP.app"
           ln -s /Applications "$STAGING/Applications"
-          hdiutil create -volname MacSCP -srcfolder "$STAGING" -format UDZO "$DMG"
+          hdiutil create -volname retroSCP -srcfolder "$STAGING" -format UDZO "$DMG"
           hdiutil verify "$DMG"
 
-          printf '%s' "$MACSCP_NOTARY_PRIVATE_KEY" > "$NOTARY_KEY_PATH"
+          printf '%s' "$RETROSCP_NOTARY_PRIVATE_KEY" > "$NOTARY_KEY_PATH"
           xcrun notarytool submit "$DMG" \
             --key "$NOTARY_KEY_PATH" \
-            --key-id "$MACSCP_NOTARY_KEY_ID" \
-            --issuer "$MACSCP_NOTARY_ISSUER_ID" \
+            --key-id "$RETROSCP_NOTARY_KEY_ID" \
+            --issuer "$RETROSCP_NOTARY_ISSUER_ID" \
             --wait --output-format json > "$RUNNER_TEMP/notary-result.json"
           jq -e '.status == "Accepted"' "$RUNNER_TEMP/notary-result.json" >/dev/null
           jq -r '"Apple notarization accepted: " + .id' "$RUNNER_TEMP/notary-result.json"
@@ -314,19 +314,19 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: release-dmg
-          path: dist/MacSCP-*.dmg
+          path: dist/retroSCP-*.dmg
           if-no-files-found: error
           retention-days: 7
       - name: Sign Sparkle appcast
         env:
-          MACSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
+          RETROSCP_SPARKLE_PRIVATE_KEY: ${{ secrets.MACSCP_SPARKLE_PRIVATE_KEY }}
         run: bash scripts/generate-appcast
       - name: Upload verified distribution
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: signed-distribution
           path: |
-            dist/MacSCP-*.dmg
+            dist/retroSCP-*.dmg
             dist/appcast.xml
           if-no-files-found: error
           retention-days: 7
@@ -365,13 +365,13 @@ jobs:
           TAG: ${{ needs.resolve.outputs.tag }}
         run: |
           python3 scripts/release-notes "$TAG" > "$RUNNER_TEMP/release-notes.md"
-          echo "MACSCP_VERSION=${TAG#v}" >> "$GITHUB_ENV"
+          echo "RETROSCP_VERSION=${TAG#v}" >> "$GITHUB_ENV"
       - name: Generate GitHub provenance attestations
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           create-storage-record: false
           subject-path: |
-            dist/MacSCP-${{ env.MACSCP_VERSION }}.dmg
+            dist/retroSCP-${{ env.RETROSCP_VERSION }}.dmg
             dist/appcast.xml
       - name: Upload verified assets to a draft release
         uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3
@@ -380,7 +380,7 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
           fail_on_unmatched_files: true
           files: |
-            dist/MacSCP-${{ env.MACSCP_VERSION }}.dmg
+            dist/retroSCP-${{ env.RETROSCP_VERSION }}.dmg
             dist/appcast.xml
           draft: true
           prerelease: ${{ contains(needs.resolve.outputs.tag, '-') }}

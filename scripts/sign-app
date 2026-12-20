@@ -10,16 +10,16 @@ case "${1:-}" in
     --check) MODE=check; shift ;;
     --executable) MODE=executable; shift ;;
 esac
-TARGET="${1:-dist/MacSCP.app}"
+TARGET="${1:-dist/retroSCP.app}"
 if [[ "$AD_HOC" == 1 ]]; then
     IDENTITY="-"
     TEAM=""
-    [[ "$(/usr/libexec/PlistBuddy -c 'Print :MacSCPDistribution' "$TARGET/Contents/Info.plist")" == direct ]] || {
+    [[ "$(/usr/libexec/PlistBuddy -c 'Print :retroSCPDistribution' "$TARGET/Contents/Info.plist")" == direct ]] || {
         echo "error: ad-hoc signing is only available for direct-distribution app packages" >&2; exit 1;
     }
 else
-    IDENTITY="${MACSCP_SIGN_IDENTITY:?Set MACSCP_SIGN_IDENTITY to an installed Apple signing identity}"
-    TEAM="${MACSCP_TEAM_ID:?Set MACSCP_TEAM_ID to your ten-character Apple Team ID}"
+    IDENTITY="${RETROSCP_SIGN_IDENTITY:?Set RETROSCP_SIGN_IDENTITY to an installed Apple signing identity}"
+    TEAM="${RETROSCP_TEAM_ID:?Set RETROSCP_TEAM_ID to your ten-character Apple Team ID}"
     [[ "$TEAM" =~ ^[A-Z0-9]{10}$ ]] || { echo "error: invalid Apple Team ID" >&2; exit 1; }
     [[ "$IDENTITY" != "-" ]] || { echo "error: ad-hoc signing is not a persistent identity" >&2; exit 1; }
     IDENTITIES="$(security find-identity -v -p codesigning)"
@@ -35,14 +35,14 @@ else
     if [[ "$MODE" == check ]]; then exit 0; fi
 fi
 if [[ "$MODE" == app ]]; then
-    [[ -d "$TARGET/Contents" && -f "$TARGET/Contents/MacOS/MacSCP" ]] || {
-        echo "error: expected an assembled MacSCP.app" >&2; exit 1;
+    [[ -d "$TARGET/Contents" && -f "$TARGET/Contents/MacOS/retroSCP" ]] || {
+        echo "error: expected an assembled retroSCP.app" >&2; exit 1;
     }
     [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TARGET/Contents/Info.plist")" == "retroTools.MacSCP" ]] || {
         echo "error: unexpected application identifier" >&2; exit 1;
     }
     if [[ "$DEVELOPER_ID" == 1 ]]; then
-        [[ "$(/usr/libexec/PlistBuddy -c 'Print :MacSCPDistribution' "$TARGET/Contents/Info.plist")" == direct ]] || {
+        [[ "$(/usr/libexec/PlistBuddy -c 'Print :retroSCPDistribution' "$TARGET/Contents/Info.plist")" == direct ]] || {
             echo "error: Developer ID signing requires a direct-distribution app package" >&2; exit 1;
         }
     fi
@@ -51,7 +51,7 @@ else
         echo "error: expected an executable development binary" >&2; exit 1;
     }
 fi
-SIGNING_WORK="$(mktemp -d -t macscp-signing)"
+SIGNING_WORK="$(mktemp -d -t retroscp-signing)"
 APP_ENTITLEMENTS="$SIGNING_WORK/app.plist"
 trap 'rm -f "$APP_ENTITLEMENTS"; rmdir "$SIGNING_WORK"' EXIT
 write_entitlements() {
@@ -67,7 +67,7 @@ if [[ "$MODE" == app && "$AD_HOC" == 0 && "$DEVELOPER_ID" == 0 ]]; then
     write_entitlements "$APP_ENTITLEMENTS" retroTools.MacSCP
 fi
 TIMESTAMP=(--timestamp=none)
-if [[ "$AD_HOC" == 0 && ( "$DEVELOPER_ID" == 1 || "${MACSCP_SIGN_TIMESTAMP:-none}" == "secure" ) ]]; then TIMESTAMP=(--timestamp); fi
+if [[ "$AD_HOC" == 0 && ( "$DEVELOPER_ID" == 1 || "${RETROSCP_SIGN_TIMESTAMP:-none}" == "secure" ) ]]; then TIMESTAMP=(--timestamp); fi
 BASE_ARGS=(--force "${TIMESTAMP[@]}" --sign "$IDENTITY")
 EXEC_ARGS=("${BASE_ARGS[@]}")
 # Ad-hoc signatures have no Apple Team ID. Hardened-runtime library validation
@@ -99,8 +99,8 @@ fi
 # Keychain storage; the profile-backed mode claims the credential access group.
 if [[ "$MODE" == app ]]; then
     codesign "${BASE_ARGS[@]}" \
-        "$TARGET/Contents/Resources/macSCP_MacSCPAppKit.bundle" \
-        "$TARGET/Contents/Resources/macSCP_macSCPCore.bundle"
+        "$TARGET/Contents/Resources/retroSCP_retroSCPAppKit.bundle" \
+        "$TARGET/Contents/Resources/retroSCP_retroSCPCore.bundle"
 fi
 # Bash 3.2 treats an empty array as unset under nounset. Keep this array
 # nonempty in executable mode so signing cannot be skipped before invocation.
@@ -115,16 +115,16 @@ if [[ "$AD_HOC" == 1 ]]; then
     grep -Fxq 'Signature=adhoc' <<< "$SIGNATURE_INFO" || {
         echo "error: expected an ad-hoc signature" >&2; exit 1;
     }
-    echo "Ad-hoc signed MacSCP for direct distribution (not Apple-notarized). Standard Keychain only."
+    echo "Ad-hoc signed retroSCP for direct distribution (not Apple-notarized). Standard Keychain only."
     exit 0
 fi
 grep -Fxq -- "TeamIdentifier=$TEAM" <<< "$SIGNATURE_INFO" || {
-    echo "error: signing identity does not match MACSCP_TEAM_ID" >&2; exit 1;
+    echo "error: signing identity does not match RETROSCP_TEAM_ID" >&2; exit 1;
 }
 if [[ "$DEVELOPER_ID" == 1 ]]; then
-    echo "Developer ID signed MacSCP with hardened runtime and secure timestamps (standard Keychain). Notarization is a separate step."
+    echo "Developer ID signed retroSCP with hardened runtime and secure timestamps (standard Keychain). Notarization is a separate step."
 elif [[ "$MODE" == app ]]; then
-    echo "Signed MacSCP with shared Keychain entitlements. No credentials were read or migrated."
+    echo "Signed retroSCP with shared Keychain entitlements. No credentials were read or migrated."
 else
-    echo "Signed MacSCP development executable with a stable identity (standard Keychain, no restricted Touch ID entitlements)."
+    echo "Signed retroSCP development executable with a stable identity (standard Keychain, no restricted Touch ID entitlements)."
 fi

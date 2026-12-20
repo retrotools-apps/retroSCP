@@ -1,20 +1,20 @@
-![MacSCP — SFTP, S3 and WebDAV for macOS, by RetroTools.](docs/images/readme-header.svg)
+![retroSCP — SFTP, S3 and WebDAV for macOS, by retroTools.](docs/images/readme-header.svg)
 
-# MacSCP — Native macOS SFTP, S3 and WebDAV client
+# retroSCP — Native macOS SFTP, S3 and WebDAV client
 
-[![CI](https://github.com/retrotools-apps/MacSCP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/retrotools-apps/MacSCP/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/retrotools-apps/MacSCP)](https://github.com/retrotools-apps/MacSCP/releases/latest)
-[![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue)](https://github.com/retrotools-apps/MacSCP#install-the-latest-stable-release)
+[![CI](https://github.com/retrotools-apps/retroSCP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/retrotools-apps/retroSCP/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/retrotools-apps/retroSCP)](https://github.com/retrotools-apps/retroSCP/releases/latest)
+[![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue)](https://github.com/retrotools-apps/retroSCP#install-the-latest-stable-release)
 [![License: GPLv3+](https://img.shields.io/badge/license-GPLv3%2B-blue)](LICENSE)
 
-MacSCP is an open-source two-pane file manager for SFTP, S3-compatible storage
+retroSCP is an open-source two-pane file manager for SFTP, S3-compatible storage
 and WebDAV. It supports remote editing in Mac applications, saved SSH connections
 and port forwarding. Requires macOS 15 or later on Apple Silicon or Intel.
 
 <p align="center">
-  <a href="https://github.com/retrotools-apps/MacSCP/releases/latest"><strong>Download MacSCP</strong></a>
+  <a href="https://github.com/retrotools-apps/retroSCP/releases/latest"><strong>Download retroSCP</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://retrotools-apps.github.io/MacSCP/web/">Website</a>
+  <a href="https://retrotools-apps.github.io/retroSCP/web/">Website</a>
   &nbsp; · &nbsp;
   <a href="docs/USER_GUIDE.md">User guide</a>
   &nbsp; · &nbsp;
@@ -23,7 +23,7 @@ and port forwarding. Requires macOS 15 or later on Apple Silicon or Intel.
   <a href="#build-from-source">Build from source</a>
 </p>
 
-![MacSCP local and remote file panes with fictional demonstration data](docs/web/assets/screenshots/workspace-light.webp)
+![retroSCP local and remote file panes with fictional demonstration data](docs/web/assets/screenshots/workspace-light.webp)
 
 ## File transfers and remote editing
 
@@ -73,11 +73,11 @@ opt-in IPv4 and IPv6 public lookups concurrently.
 - **File transfers.** Transfer files and folders, resolve conflicts,
   limit bandwidth and verify checksums. Drag files between panes or Finder.
 - **Remote editing.** Associate extensions such as
-  `.txt`, `.docx` or `.pptx` with the application you prefer. MacSCP downloads
+  `.txt`, `.docx` or `.pptx` with the application you prefer. retroSCP downloads
   the remote file, opens it locally and uploads saved changes back to the same
   server path. Its built-in editor remains available for UTF-8 text.
 - **SSH terminal.** Launch the selected SSH
-  session in Terminal, iTerm or another terminal application. MacSCP carries
+  session in Terminal, iTerm or another terminal application. retroSCP carries
   over the saved endpoint, supported route and available credentials to a
   separate system OpenSSH connection.
 - **Remote-to-remote copies.** Pair two SSH/SFTP sessions and transfer
@@ -93,18 +93,18 @@ OpenSSH, Cyberduck and WinSCP configurations, then review them before connecting
 Groups can inherit a login set and an SSH relay, with per-connection settings
 taking priority over the nearest group and its parents.
 
-Export and Share use the same portable `.macscp` archive. A global export can
+Export and Share use the same portable `.retroscp` archive. A global export can
 contain connections, groups, tunnels and login sets in one self-describing file,
 optionally encrypted and optionally carrying passwords or managed private key
 files. Share uses the same format without login identities, secrets or keys, so
 it can be sent through the standard macOS AirDrop, Mail or Messages extensions.
 
-![MacSCP connections overview with grouped fictional servers](docs/web/assets/screenshots/connections-light.webp)
+![retroSCP connections overview with grouped fictional servers](docs/web/assets/screenshots/connections-light.webp)
 
 <details>
 <summary><strong>Connection form with a reusable login set</strong></summary>
 
-![MacSCP new connection form using a fictional reusable login set](docs/web/assets/screenshots/new-connection-light.webp)
+![retroSCP new connection form using a fictional reusable login set](docs/web/assets/screenshots/new-connection-light.webp)
 
 </details>
 
@@ -125,7 +125,7 @@ saved SSH connections, an optional jump host and supported TLS-gateway settings.
 - Inspect the process holding an occupied local port before choosing whether to
   free it and restart the tunnel.
 
-![MacSCP tunnels workspace with an active demonstration HTTPS tunnel and browser-access button](docs/web/assets/screenshots/tunnels-light.webp)
+![retroSCP tunnels workspace with an active demonstration HTTPS tunnel and browser-access button](docs/web/assets/screenshots/tunnels-light.webp)
 
 ## Credential storage and SSH host keys
 
@@ -146,26 +146,26 @@ detailed diagnostic logging is off.
 - **Passwords and passphrases use macOS Keychain.** Saved connection settings
   contain no secrets. Exports can include selected secrets or managed private
   keys; review the export and encryption options before sharing an archive.
-- **No analytics or advertising tracking.** MacSCP sends no usage data to
-  RetroTools. Update checks contact GitHub; optional public-IP discovery makes
+- **No analytics or advertising tracking.** retroSCP sends no usage data to
+  retroTools. Update checks contact GitHub; optional public-IP discovery makes
   requests from your server to external services.
 - **Diagnostics and local audit trails.** Inspect endpoints and jump routes,
   trace failures, review server information and measure throughput. Optional
   audit logs exclude passwords, private keys and file contents. They can contain
   server names, account names and paths; review them before sharing.
 - **Source code and security reports.** Read the
-  [source code](https://github.com/retrotools-apps/MacSCP) and
+  [source code](https://github.com/retrotools-apps/retroSCP) and
   [security policy](SECURITY.md). Report suspected vulnerabilities through the
   policy's private reporting channel.
 
 External terminals retain their own profiles, fonts, colors, shell and tools.
-MacSCP does not include an integrated terminal emulator.
+retroSCP does not include an integrated terminal emulator.
 
 ## Install the latest stable release.
 
 Download the current package from
-[GitHub Releases](https://github.com/retrotools-apps/MacSCP/releases/latest),
-open the DMG and drag MacSCP into Applications.
+[GitHub Releases](https://github.com/retrotools-apps/retroSCP/releases/latest),
+open the DMG and drag retroSCP into Applications.
 
 Current installers are Developer ID signed and checked by Apple notarization.
 Legacy ad-hoc packages remain available on their original release pages;
@@ -178,7 +178,7 @@ before installation. Starting with 1.4.1, the protected release workflow signs,
 notarizes and attests the same final DMG. To verify its GitHub build provenance:
 
 ```sh
-gh attestation verify MacSCP-*.dmg --repo retrotools-apps/MacSCP
+gh attestation verify retroSCP-*.dmg --repo retrotools-apps/retroSCP
 ```
 
 The CI badge reports test status, the attestation establishes build provenance,
@@ -230,12 +230,12 @@ protocol-specific limits.
 ## Support and contributions
 
 Report ordinary bugs and suggestions through
-[GitHub Issues](https://github.com/retrotools-apps/MacSCP/issues). Include the
-MacSCP version, macOS version and reproduction steps, after removing credentials
+[GitHub Issues](https://github.com/retrotools-apps/retroSCP/issues). Include the
+retroSCP version, macOS version and reproduction steps, after removing credentials
 and private infrastructure data. For suspected vulnerabilities, follow the
 [security policy](SECURITY.md).
 
-The public [privacy policy](https://retrotools-apps.github.io/MacSCP/web/privacy.html)
+The public [privacy policy](https://retrotools-apps.github.io/retroSCP/web/privacy.html)
 describes local storage, user-directed network connections and the absence of
 analytics or advertising tracking.
 
@@ -244,7 +244,7 @@ text. Do not add real credentials, private configuration or personal screenshots
 
 ## License
 
-MacSCP is licensed under the [GNU GPL version 3 or later](LICENSE).
-© 2026 RetroTools. Third-party components retain their own licenses. See the
-[application notice](licenses/macSCP-NOTICE.txt) for attribution and the
+retroSCP is licensed under the [GNU GPL version 3 or later](LICENSE).
+© 2026 retroTools. Third-party components retain their own licenses. See the
+[application notice](licenses/retroSCP-NOTICE.txt) for attribution and the
 GPLv3-or-later grant.
