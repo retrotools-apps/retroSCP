@@ -936,8 +936,8 @@
 "diagnostics.reason.jumpUnresolvable" = "El host de salto no se puede leer desde la configuración de esta conexión: la conexión o el login que nombres se pueden perder.";
 "diagnostics.reason.jumpNotReached" = "No se midió: el anfitriones de salto no fue alcanzado.";
 "diagnostics.reason.noJumpSecret" = "No se salva ninguna credencial para el anfitrión de salto. Guarda uno, y luego vuelve a revisar el cheque.";
-"diagnostics.reason.jumpManagedKeyStoreUnreadable" = "La contraseña clave del anfitriones de salto no se podía mirar hacia arriba: la lista de las teclas administradas no se podía leer. Check ~/Library/Application Support/macSCP/managed_keys.json, then run the check again.";
-"diagnostics.reason.managedKeyStoreUnreadable" = "La contraseña de la llave no podía ser mirada hacia arriba: la lista de las teclas administradas no se podía leer. Check ~/Library/Application Support/macSCP/managed_keys.json, then run the check again.";
+"diagnostics.reason.jumpManagedKeyStoreUnreadable" = "La contraseña clave del anfitriones de salto no se podía mirar hacia arriba: la lista de las teclas administradas no se podía leer. Check ~/Library/Application Support/retroSCP/managed_keys.json, then run the check again.";
+"diagnostics.reason.managedKeyStoreUnreadable" = "La contraseña de la llave no podía ser mirada hacia arriba: la lista de las teclas administradas no se podía leer. Check ~/Library/Application Support/retroSCP/managed_keys.json, then run the check again.";
 "diagnostics.reason.jumpForwardingProhibited" = "El host de salto no avanza las conexiones para este login.";
 "diagnostics.reason.jumpCouldNotConnect" = "El host de salto no pudo conectarse al objetivo — el nombre no resuelve allí, o nada acepta en el puerto.";
 "diagnostics.reason.jumpProbeHostRefused" = "La dirección del objetivo no es un nombre de host simple ni una dirección IP, por lo que nada se ejecutó en el host de salto.";
@@ -1063,7 +1063,7 @@
 "tunnel.failure.keyUnparsable" = "No se ha podido leer el archivo de clave";
 "tunnel.failure.keyTypeNotLoadable %@" = "Las claves del tipo %@ no son compatibles";
 "tunnel.failure.keyPEMNotReadable" = "La tecla PEM utiliza una característica que no es compatible";
-"tunnel.failure.managedKeyStoreUnreadable" = "La clave necesita una contraseña, pero la lista de llaves administradas (~/Library/Application Support/macSCP/managed_keys.json) no se puede leer";
+"tunnel.failure.managedKeyStoreUnreadable" = "La clave necesita una contraseña, pero la lista de llaves administradas (~/Library/Application Support/retroSCP/managed_keys.json) no se puede leer";
 "tunnel.failure.agentUnavailable" = "No contestó ningún agente SSH";
 "tunnel.failure.agentHasNoIdentities" = "El agente SSH no tiene llaves";
 "tunnel.failure.agentHasNoUsableIdentity" = "El agente SSH no tiene llave de un tipo compatible";

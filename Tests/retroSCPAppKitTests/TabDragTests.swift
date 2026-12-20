@@ -16,7 +16,7 @@ import UniformTypeIdentifiers
 ///    tab's id; crossing windows needs the window it left, because the
 ///    target strip is the only place the drop is reported and it holds
 ///    neither the source model nor its id. Since 2026-09-05 the envelope
-///    travels as a `Transferable` over `retroTools.MacSCP.tab` rather than as
+///    travels as a `Transferable` over `retroTools.retroSCP.tab` rather than as
 ///    JSON text — see `TabDragPayload` for the report that forced the
 ///    change, and for what a text payload let the Finder do.
 /// 2. **Which route a drop takes is a decision over that payload**

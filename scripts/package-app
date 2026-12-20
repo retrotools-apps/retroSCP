@@ -113,7 +113,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>retroSCPDistribution</key><string>${DISTRIBUTION}</string>
     <key>CFBundleExecutable</key><string>retroSCP</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundleIdentifier</key><string>retroTools.MacSCP</string>
+    <key>CFBundleIdentifier</key><string>retroTools.retroSCP</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundleName</key><string>retroSCP</string>
     <key>CFBundlePackageType</key><string>APPL</string>
@@ -125,7 +125,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>UTExportedTypeDeclarations</key>
     <array>
         <dict>
-            <key>UTTypeIdentifier</key><string>retroTools.MacSCP.configuration</string>
+            <key>UTTypeIdentifier</key><string>retroTools.retroSCP.configuration</string>
             <key>UTTypeDescription</key><string>retroSCP Configuration</string>
             <key>UTTypeConformsTo</key>
             <array>
@@ -155,7 +155,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
              "Source-scanning guards read comments too"). It also avoids
              naming the type identifiers it describes, for the same reason. -->
         <dict>
-            <key>UTTypeIdentifier</key><string>retroTools.MacSCP.tab</string>
+            <key>UTTypeIdentifier</key><string>retroTools.retroSCP.tab</string>
             <key>UTTypeDescription</key><string>retroSCP Tab</string>
             <key>UTTypeConformsTo</key>
             <array>

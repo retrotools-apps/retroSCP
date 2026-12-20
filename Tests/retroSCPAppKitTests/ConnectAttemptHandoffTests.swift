@@ -35,7 +35,7 @@ import Testing
 /// pass for this suite's fix (deliberately removing the new guard to watch
 /// the test go red) ran against the REAL, unmodified stores and wrote a
 /// real entry into this machine's real `sessions-v2.json` and a real
-/// keychain item under service `retroTools.MacSCP`, both cleaned up by hand
+/// keychain item under service `retroTools.retroSCP`, both cleaned up by hand
 /// afterward. `ContentView.init` now takes optional `sessionListViewModel`/
 /// `secretStore`/`managedKeyStore` parameters (all defaulting to `nil`,
 /// which preserves the real Keychain-backed construction byte for byte —
@@ -67,7 +67,7 @@ import Testing
 @MainActor
 struct ConnectAttemptHandoffTests {
     /// The ONE real, on-disk file this whole suite must never write —
-    /// `~/Library/Application Support/macSCP/sessions-v2.json` (or
+    /// `~/Library/Application Support/retroSCP/sessions-v2.json` (or
     /// `RETROSCP_STORAGE_DIRECTORY`'s override, if the environment sets one —
     /// see `SessionStore.defaultDirectory`'s own doc comment; matching that
     /// exact resolution here is what makes this snapshot correct under a

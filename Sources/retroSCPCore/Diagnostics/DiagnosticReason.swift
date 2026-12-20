@@ -78,7 +78,7 @@ public enum DiagnosticReason {
     /// refuses, because the violation it exists for is a sentence with
     /// something MEASURED joined onto it.
     static let managedKeyStoreUnreadable =
-        "the managed key store (~/Library/Application Support/macSCP/managed_keys.json) could not be read, so the key's passphrase was not looked up"
+        "the managed key store (~/Library/Application Support/retroSCP/managed_keys.json) could not be read, so the key's passphrase was not looked up"
     /// The S3 dial has no endpoint URL to probe.
     static let noEndpoint = "this session names no endpoint"
     /// The WebDAV dial has no base URL to probe.
@@ -117,7 +117,7 @@ public enum DiagnosticReason {
     /// reader looking for a file the row above had already located.
     /// One literal, for the reason `managedKeyStoreUnreadable` above gives.
     static let jumpManagedKeyStoreUnreadable =
-        "the managed key store (~/Library/Application Support/macSCP/managed_keys.json) could not be read, so the jump host's key passphrase was not looked up"
+        "the managed key store (~/Library/Application Support/retroSCP/managed_keys.json) could not be read, so the jump host's key passphrase was not looked up"
     /// `target.tcpViaJump`'s channel open was refused with reason code 1: the
     /// jump host does not forward connections for this login at all
     /// (`AllowTcpForwarding`, a `ForceCommand`, a restricted account).

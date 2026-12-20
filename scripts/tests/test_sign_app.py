@@ -15,13 +15,13 @@ class SigningTests(unittest.TestCase):
         version = (Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()
         document = document.replace("${VERSION}", version).replace("${BUILD}", "1")
         metadata = plistlib.loads(document.encode())
-        self.assertEqual(metadata["CFBundleIdentifier"], "retroTools.MacSCP")
+        self.assertEqual(metadata["CFBundleIdentifier"], "retroTools.retroSCP")
         self.assertEqual(set(metadata["CFBundleLocalizations"]), {"en", "de", "fr", "pl", "es", "ro", "it"})
         self.assertEqual(metadata["CFBundleShortVersionString"], version)
         for key in ["CFBundleName", "CFBundleDisplayName", "CFBundleExecutable"]:
             self.assertEqual(metadata[key], "retroSCP")
         for exported in metadata["UTExportedTypeDeclarations"]:
-            self.assertTrue(exported["UTTypeIdentifier"].startswith("retroTools.MacSCP."))
+            self.assertTrue(exported["UTTypeIdentifier"].startswith("retroTools.retroSCP."))
 
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory(prefix="retroscp-sign-test-")
@@ -34,7 +34,7 @@ class SigningTests(unittest.TestCase):
         for binary in ["retroSCP"]:
             (self.app / "Contents/MacOS" / binary).touch()
         with (self.app / "Contents/Info.plist").open("wb") as stream:
-            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "retroSCPDistribution": "direct"}, stream)
+            plistlib.dump({"CFBundleIdentifier": "retroTools.retroSCP", "retroSCPDistribution": "direct"}, stream)
         tools = self.root / "tools"
         tools.mkdir()
         security = tools / "security"
@@ -76,14 +76,14 @@ if '--force' in args:
         records = [r for r in records if '--identifier' in r['arguments']]
         self.assertEqual(len(records), 1)
         self.assertEqual({r["entitlements"]["com.apple.application-identifier"] for r in records},
-                         {"TESTTEAM01.retroTools.MacSCP"})
+                         {"TESTTEAM01.retroTools.retroSCP"})
         for record in records:
             self.assertEqual(record["entitlements"]["keychain-access-groups"],
-                             ["TESTTEAM01.retroTools.MacSCP.credentials"])
+                             ["TESTTEAM01.retroTools.retroSCP.credentials"])
             self.assertNotIn("com.apple.security.app-sandbox", record["entitlements"])
             self.assertIn("runtime", record["arguments"])
             self.assertIn("--timestamp=none", record["arguments"])
-            self.assertEqual(record["arguments"][record["arguments"].index("--identifier") + 1], "retroTools.MacSCP")
+            self.assertEqual(record["arguments"][record["arguments"].index("--identifier") + 1], "retroTools.retroSCP")
 
     def test_development_executable_has_a_stable_identity_without_restricted_entitlements(self):
         binary = self.app / "Contents/MacOS/retroSCP"
@@ -92,7 +92,7 @@ if '--force' in args:
         self.assertEqual(result.returncode, 0, result.stderr)
         record = json.loads(self.log.read_text())
         args = record["arguments"]
-        self.assertEqual(args[args.index("--identifier") + 1], "retroTools.MacSCP")
+        self.assertEqual(args[args.index("--identifier") + 1], "retroTools.retroSCP")
         self.assertEqual(record["entitlements"], {})
         self.assertNotIn('--entitlements', args)
 
@@ -130,7 +130,7 @@ if '--force' in args:
         (self.root / 'tools/security').write_text(
             "#!/bin/sh\nprintf '%s\\n' '1) fixture Developer ID Application: Fixture'\n")
         with (self.app / 'Contents/Info.plist').open('wb') as stream:
-            plistlib.dump({'CFBundleIdentifier': 'retroTools.MacSCP', 'retroSCPDistribution': 'app-store'}, stream)
+            plistlib.dump({'CFBundleIdentifier': 'retroTools.retroSCP', 'retroSCPDistribution': 'app-store'}, stream)
         result = self.run_script('--developer-id', str(self.app))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('direct-distribution', result.stderr)
@@ -165,7 +165,7 @@ if '--force' in args:
 
     def test_ad_hoc_signing_cannot_be_used_for_a_store_package(self):
         with (self.app / "Contents/Info.plist").open("wb") as stream:
-            plistlib.dump({"CFBundleIdentifier": "retroTools.MacSCP", "retroSCPDistribution": "app-store"}, stream)
+            plistlib.dump({"CFBundleIdentifier": "retroTools.retroSCP", "retroSCPDistribution": "app-store"}, stream)
         self.assertNotEqual(self.run_script("--ad-hoc", str(self.app)).returncode, 0)
         self.assertFalse(self.log.exists())
 

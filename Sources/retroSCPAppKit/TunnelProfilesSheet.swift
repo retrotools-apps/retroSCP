@@ -705,7 +705,7 @@ struct TunnelProfilesSheet: View {
             return L10n.string(
                 key,
                 "The key needs a passphrase, but the list of managed keys "
-                    + "(~/Library/Application Support/macSCP/managed_keys.json) could not be read")
+                    + "(~/Library/Application Support/retroSCP/managed_keys.json) could not be read")
         case .agentUnavailable:
             return L10n.string(key, "No SSH agent answered")
         case .agentHasNoIdentities:

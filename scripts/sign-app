@@ -38,7 +38,7 @@ if [[ "$MODE" == app ]]; then
     [[ -d "$TARGET/Contents" && -f "$TARGET/Contents/MacOS/retroSCP" ]] || {
         echo "error: expected an assembled retroSCP.app" >&2; exit 1;
     }
-    [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TARGET/Contents/Info.plist")" == "retroTools.MacSCP" ]] || {
+    [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TARGET/Contents/Info.plist")" == "retroTools.retroSCP" ]] || {
         echo "error: unexpected application identifier" >&2; exit 1;
     }
     if [[ "$DEVELOPER_ID" == 1 ]]; then
@@ -59,12 +59,12 @@ write_entitlements() {
     /usr/bin/plutil -create xml1 "$destination"
     /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM.$identifier" "$destination"
     /usr/libexec/PlistBuddy -c 'Add :keychain-access-groups array' "$destination"
-    /usr/libexec/PlistBuddy -c "Add :keychain-access-groups:0 string $TEAM.retroTools.MacSCP.credentials" "$destination"
+    /usr/libexec/PlistBuddy -c "Add :keychain-access-groups:0 string $TEAM.retroTools.retroSCP.credentials" "$destination"
 }
 # Restricted Keychain groups require a matching provisioning profile. Direct
 # Developer ID builds use standard Keychain storage without claiming them.
 if [[ "$MODE" == app && "$AD_HOC" == 0 && "$DEVELOPER_ID" == 0 ]]; then
-    write_entitlements "$APP_ENTITLEMENTS" retroTools.MacSCP
+    write_entitlements "$APP_ENTITLEMENTS" retroTools.retroSCP
 fi
 TIMESTAMP=(--timestamp=none)
 if [[ "$AD_HOC" == 0 && ( "$DEVELOPER_ID" == 1 || "${RETROSCP_SIGN_TIMESTAMP:-none}" == "secure" ) ]]; then TIMESTAMP=(--timestamp); fi
@@ -104,10 +104,10 @@ if [[ "$MODE" == app ]]; then
 fi
 # Bash 3.2 treats an empty array as unset under nounset. Keep this array
 # nonempty in executable mode so signing cannot be skipped before invocation.
-SIGN_ARGS=("${EXEC_ARGS[@]}" --identifier retroTools.MacSCP)
+SIGN_ARGS=("${EXEC_ARGS[@]}" --identifier retroTools.retroSCP)
 if [[ "$MODE" == app && "$AD_HOC" == 0 && "$DEVELOPER_ID" == 0 ]]; then SIGN_ARGS+=(--entitlements "$APP_ENTITLEMENTS"); fi
 codesign "${SIGN_ARGS[@]}" "$TARGET"
-codesign --verify --deep --strict --test-requirement '=identifier "retroTools.MacSCP"' "$TARGET"
+codesign --verify --deep --strict --test-requirement '=identifier "retroTools.retroSCP"' "$TARGET"
 # Read the complete output before matching: grep -q in a pipe can close it
 # early and turn a valid signature into a SIGPIPE failure under pipefail.
 SIGNATURE_INFO="$(codesign -dvv "$TARGET" 2>&1)"

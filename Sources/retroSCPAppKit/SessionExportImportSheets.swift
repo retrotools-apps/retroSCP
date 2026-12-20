@@ -15,7 +15,7 @@ import retroSCPCore
 /// below, which is sufficient for this app's own save/open panels.
 extension UTType {
     static let retroscpConfiguration = UTType(
-        exportedAs: "retroTools.MacSCP.configuration", conformingTo: .json)
+        exportedAs: "retroTools.retroSCP.configuration", conformingTo: .json)
 }
 
 /// Write-only `FileDocument` wrapper around already-encoded export bytes.

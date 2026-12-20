@@ -50,7 +50,7 @@ public enum CyberduckSecretLookup: Sendable {
 /// account, port and protocol.
 public struct CyberduckSecretReader: Sendable {
     private static let logger = Logger(
-        subsystem: "retroTools.MacSCP", category: "CyberduckSecretReader")
+        subsystem: "retroTools.retroSCP", category: "CyberduckSecretReader")
 
     public init() {}
 
@@ -82,7 +82,7 @@ public struct CyberduckSecretReader: Sendable {
 
         return await withCheckedContinuation {
             (continuation: CheckedContinuation<CyberduckSecretLookup, Never>) in
-            DispatchQueue(label: "retroTools.MacSCP.cyberduck-secret-reader").async {
+            DispatchQueue(label: "retroTools.retroSCP.cyberduck-secret-reader").async {
                 var query: [String: Any] = [
                     kSecClass as String: kSecClassInternetPassword,
                     kSecAttrServer as String: host,

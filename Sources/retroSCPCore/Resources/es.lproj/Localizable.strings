@@ -62,7 +62,7 @@
 "core.connect.sftpUnavailable" = "Este servidor no comenzó SFTP. Puede que no ofrezca SFTP en absoluto.";
 "core.connect.keyNotFound %@" = "Clave SSH no encontrada: %@";
 "core.connect.keyPassphraseRequired" = "La clave SSH está cifrada: introduce una frase de contraseña.";
-"core.connect.managedKeyStoreUnreadable" = "La clave SSH está cifrada y no se ha podido recuperar su frase de contraseña: no se pudo leer la lista de claves gestionadas. Introduce la frase de contraseña o comprueba ~/Library/Application Support/macSCP/managed_keys.json.";
+"core.connect.managedKeyStoreUnreadable" = "La clave SSH está cifrada y no se ha podido recuperar su frase de contraseña: no se pudo leer la lista de claves gestionadas. Introduce la frase de contraseña o comprueba ~/Library/Application Support/retroSCP/managed_keys.json.";
 "core.connect.keyWrongPassphrase" = "La contraseña es incorrecta.";
 "core.connect.keyTypeNotLoadable %@" = "Esta es una llave %@. retroSCP abre las teclas ed25519, RSA y ECDSA de un archivo; este tipo no es uno de ellos.";
 "core.connect.keyPEMNotReadable %@ %@" = "retroSCP no puede leer esta clave PEM: %1$@. Conviértela en el terminal con %2$@ (conservando la frase de contraseña), pulsa Convertir clave… para convertir una copia, o cárgala en ssh-agent y elige el agente como método de autenticación.";

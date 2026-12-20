@@ -9,7 +9,7 @@ import Testing
     .serialized
 )
 struct KeychainSecretStoreTests {
-    private let store = KeychainSecretStore(service: "retroTools.MacSCP.test")
+    private let store = KeychainSecretStore(service: "retroTools.retroSCP.test")
 
     @Test func roundtripSaveReadUpdate() throws {
         let id = UUID()

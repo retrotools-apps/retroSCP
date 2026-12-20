@@ -34,7 +34,7 @@ class SimplifiedProductTests(unittest.TestCase):
         self.assertIn('$ARM_BIN/retroSCP', package)
         self.assertNotIn('Contents/MacOS/retroscp-cli', package)
         signing = (ROOT / "scripts/sign-app").read_text()
-        self.assertIn('retroTools.MacSCP', signing)
+        self.assertIn('retroTools.retroSCP', signing)
         self.assertNotIn('Contents/MacOS/retroscp-cli', signing)
 
     def test_ci_no_longer_downloads_an_unused_metal_toolchain(self):

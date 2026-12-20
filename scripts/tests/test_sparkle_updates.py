@@ -51,7 +51,7 @@ class SparkleUpdatesTests(unittest.TestCase):
     def test_release_publishes_a_signed_feed_without_private_keys_in_arguments(self):
         source = (ROOT / "scripts/generate-appcast").read_text()
         self.assertIn('--ed-key-file -', source)
-        self.assertIn('--account retroTools.MacSCP.updates', source)
+        self.assertIn('--account retroTools.retroSCP.updates', source)
         self.assertIn('releases/download/v${VERSION}/', source)
         workflow = (ROOT / ".github/workflows/release.yml").read_text()
         self.assertIn("secrets.MACSCP_SPARKLE_PRIVATE_KEY", workflow)

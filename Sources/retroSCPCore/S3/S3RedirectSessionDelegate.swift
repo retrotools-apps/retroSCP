@@ -24,7 +24,7 @@ final class S3RedirectSessionDelegate: NSObject, URLSessionTaskDelegate, @unchec
     private let config: S3ConnectionConfig
 
     private static let logger = Logger(
-        subsystem: "retroTools.MacSCP", category: "S3RedirectSessionDelegate")
+        subsystem: "retroTools.retroSCP", category: "S3RedirectSessionDelegate")
 
     private let lock = NSLock()
     private var refusal: RemoteFSError?

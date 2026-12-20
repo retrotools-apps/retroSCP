@@ -222,7 +222,7 @@ struct ManagedKeyPassphraseEndToEndTests {
             publicKeyOpenSSH: generated.publicKeyOpenSSH, createdAt: Date(),
             hasPassphrase: true, fileName: generated.privateKeyURL.lastPathComponent)
         try store.add(key)
-        return (store, KeychainSecretStore(service: "retroTools.MacSCP.test"), key, directory)
+        return (store, KeychainSecretStore(service: "retroTools.retroSCP.test"), key, directory)
     }
 
     @Test func aCorrectionIsWhatTheDialLaterResolvesTo() async throws {

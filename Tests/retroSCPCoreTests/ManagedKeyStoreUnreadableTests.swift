@@ -231,7 +231,7 @@ struct ManagedKeyStoreUnreadableTests {
     /// account's home directory, and every sentence here reaches the
     /// diagnostic log, the command line's stderr and its JSON.
     @Test func everySentenceForThisFactNamesTheStorePathAndNoResolvedOne() {
-        let path = "~/Library/Application Support/macSCP/managed_keys.json"
+        let path = "~/Library/Application Support/retroSCP/managed_keys.json"
         let sentences = [
             TunnelFailureKind.managedKeyStoreUnreadable.sentence,
             DiagnosticReason.managedKeyStoreUnreadable,

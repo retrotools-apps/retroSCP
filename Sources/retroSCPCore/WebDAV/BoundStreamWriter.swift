@@ -91,7 +91,7 @@ final class BoundStreamWriter: NSObject, StreamDelegate, @unchecked Sendable {
             // any more, so anyone still suspended has to be released now.
             settle(Failure.tornDown)
         }
-        thread.name = "retroTools.MacSCP.bound-stream-writer"
+        thread.name = "retroTools.retroSCP.bound-stream-writer"
         thread.start()
         self.thread = thread
         ready.wait()

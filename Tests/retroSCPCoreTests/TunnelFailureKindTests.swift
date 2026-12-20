@@ -73,7 +73,7 @@ import Testing
             sentence:
                 "the key is encrypted, and its passphrase was not looked up "
                 + "because the managed key store "
-                + "(~/Library/Application Support/macSCP/managed_keys.json) could not be read"),
+                + "(~/Library/Application Support/retroSCP/managed_keys.json) could not be read"),
         Row(
             label: "agent socket", error: AgentError.socketUnavailable, kind: .agentUnavailable,
             sentence: "no ssh-agent answered on SSH_AUTH_SOCK"),

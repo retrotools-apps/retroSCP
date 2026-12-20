@@ -147,7 +147,7 @@ public enum CredentialProtection {
               let identifier = entitlements["com.apple.application-identifier"] as? String,
               identifier.hasPrefix(team + "."),
               let groups = entitlements["keychain-access-groups"] as? [String],
-              groups.contains(team + ".retroTools.MacSCP.credentials") else { return false }
+              groups.contains(team + ".retroTools.retroSCP.credentials") else { return false }
         return true
     }()
 

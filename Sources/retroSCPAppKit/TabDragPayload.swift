@@ -17,7 +17,7 @@ extension UTType {
     /// `public.utf8-plain-text`, and no filename extension in the
     /// declaration. That combination is the whole of the Finder fix — see
     /// `TabDragPayload`'s own doc comment.
-    static let retroSCPTab = UTType(exportedAs: "retroTools.MacSCP.tab")
+    static let retroSCPTab = UTType(exportedAs: "retroTools.retroSCP.tab")
 }
 
 /// What a dragged tab carries (Detachable Tabs plan, Task 3): the tab, and
@@ -52,9 +52,9 @@ extension UTType {
 ///
 /// 1. **No text representation at all.** The only representation is the
 ///    `CodableRepresentation` below, so the drag advertises exactly
-///    `retroTools.MacSCP.tab` and nothing that any text destination accepts.
+///    `retroTools.retroSCP.tab` and nothing that any text destination accepts.
 ///    `TabDragTests` pins that the declared list is one entry long.
-/// 2. **A private type nothing else claims.** `retroTools.MacSCP.tab` is
+/// 2. **A private type nothing else claims.** `retroTools.retroSCP.tab` is
 ///    exported by this app; no other app declares an importer for it, so
 ///    no other app offers to take the drop.
 /// 3. **No filename extension in the declaration.** A Finder drop writes a

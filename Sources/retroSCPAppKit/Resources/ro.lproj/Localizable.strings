@@ -936,8 +936,8 @@
 "diagnostics.reason.jumpUnresolvable" = "Gazda de salt nu a putut fi citită de la setările acestei conexiuni ? Conexiunea sau login-l nume pot fi plecat.";
 "diagnostics.reason.jumpNotReached" = "Nu a fost măsurată: gazda de salt nu a fost atinsă.";
 "diagnostics.reason.noJumpSecret" = "Nici o acreditare nu este salvată pentru gazda de salt. Salvaţi unul, apoi executaţi din nou cecul.";
-"diagnostics.reason.jumpManagedKeyStoreUnreadable" = "Fraza de acces a gazdei de salt nu a putut fi citită: lista cheilor administrate nu a putut fi citită. Verificați ~/Library/Application Support/macSCP/managed_keys.json, apoi executați verificarea din nou.";
-"diagnostics.reason.managedKeyStoreUnreadable" = "Fraza de acces a cheii nu a putut fi citită: lista cheilor administrate nu a putut fi citită. Verificați ~/Library/Application Support/macSCP/managed_keys.json, apoi executați verificarea din nou.";
+"diagnostics.reason.jumpManagedKeyStoreUnreadable" = "Fraza de acces a gazdei de salt nu a putut fi citită: lista cheilor administrate nu a putut fi citită. Verificați ~/Library/Application Support/retroSCP/managed_keys.json, apoi executați verificarea din nou.";
+"diagnostics.reason.managedKeyStoreUnreadable" = "Fraza de acces a cheii nu a putut fi citită: lista cheilor administrate nu a putut fi citită. Verificați ~/Library/Application Support/retroSCP/managed_keys.json, apoi executați verificarea din nou.";
 "diagnostics.reason.jumpForwardingProhibited" = "Gazda de salt nu transmite conexiuni pentru acest login.";
 "diagnostics.reason.jumpCouldNotConnect" = "Gazda de salt nu s-a putut conecta la ţintă. Numele nu se rezolvă acolo, sau nimic nu acceptă în port.";
 "diagnostics.reason.jumpProbeHostRefused" = "Adresa ţintei nu este nici un nume simplu al gazdei, nici o adresă IP, aşa că nimic nu a fost verificat pe gazda de salt.";
@@ -1063,7 +1063,7 @@
 "tunnel.failure.keyUnparsable" = "Fișierul cheii nu a putut fi citit";
 "tunnel.failure.keyTypeNotLoadable %@" = "Cheile de tip %@ nu sunt acceptate";
 "tunnel.failure.keyPEMNotReadable" = "Cheia PEM utilizează o caracteristică care nu este suportată";
-"tunnel.failure.managedKeyStoreUnreadable" = "Cheia are nevoie de o parolă, dar lista cheilor gestionate (~/Library/Application Support/macSCP/managed_keys.json) nu a putut fi citită";
+"tunnel.failure.managedKeyStoreUnreadable" = "Cheia are nevoie de o parolă, dar lista cheilor gestionate (~/Library/Application Support/retroSCP/managed_keys.json) nu a putut fi citită";
 "tunnel.failure.agentUnavailable" = "Niciun agent SSH nu a răspuns";
 "tunnel.failure.agentHasNoIdentities" = "Agentul SSH nu deţine chei";
 "tunnel.failure.agentHasNoUsableIdentity" = "Agentul SSH nu deţine cheia unui tip de suport";

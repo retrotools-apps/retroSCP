@@ -62,7 +62,7 @@
 "core.connect.sftpUnavailable" = "Acest server nu a pornit SFTP. Acesta nu poate oferi SFTP deloc.";
 "core.connect.keyNotFound %@" = "Cheia SSH nu a fost găsită: %@";
 "core.connect.keyPassphraseRequired" = "Cheia SSH este criptată — introdu o frază de acces.";
-"core.connect.managedKeyStoreUnreadable" = "Cheia SSH este criptată, iar fraza de acces salvată nu a putut fi găsită: lista cheilor gestionate nu a putut fi citită. Introdu fraza de acces sau verifică ~/Library/Application Support/macSCP/managed_keys.json.";
+"core.connect.managedKeyStoreUnreadable" = "Cheia SSH este criptată, iar fraza de acces salvată nu a putut fi găsită: lista cheilor gestionate nu a putut fi citită. Introdu fraza de acces sau verifică ~/Library/Application Support/retroSCP/managed_keys.json.";
 "core.connect.keyWrongPassphrase" = "Fraza de acces e incorectă.";
 "core.connect.keyTypeNotLoadable %@" = "Aceasta este o cheie %@. retroSCP deschide chei ed25519, RSA și ECDSA din fișiere; acest tip nu este acceptat.";
 "core.connect.keyPEMNotReadable %@ %@" = "retroSCP nu poate citi această cheie PEM: %1$@. Convertește-o în terminal cu %2$@ (fraza de acces se păstrează), apasă Convertește cheia… pentru a converti o copie sau încarcă cheia în ssh-agent și alege agentul pentru autentificare.";

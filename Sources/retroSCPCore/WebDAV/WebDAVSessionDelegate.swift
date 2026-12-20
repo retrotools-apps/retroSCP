@@ -76,7 +76,7 @@ public final class WebDAVSessionDelegate: NSObject, URLSessionTaskDelegate, @unc
     private let decider: CertificateDecider
 
     private static let logger = Logger(
-        subsystem: "retroTools.MacSCP", category: "WebDAVSessionDelegate")
+        subsystem: "retroTools.retroSCP", category: "WebDAVSessionDelegate")
 
     private let lock = NSLock()
     private var certificateError: ServerCertificateError?

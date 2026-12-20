@@ -7,9 +7,9 @@ import Testing
 struct ApplicationIdentityTests {
     @Test func canonicalIdentityAndProtectionPreferencesRemainConsistent() {
         #expect(ApplicationIdentity.name == "retroSCP")
-        #expect(ApplicationIdentity.bundleIdentifier == "retroTools.MacSCP")
+        #expect(ApplicationIdentity.bundleIdentifier == "retroTools.retroSCP")
         #expect(CredentialProtection.service == ApplicationIdentity.bundleIdentifier)
-        #expect(ApplicationIdentity.credentialMetadataSuite == "retroTools.MacSCP.credentials")
+        #expect(ApplicationIdentity.credentialMetadataSuite == "retroTools.retroSCP.credentials")
     }
 
     @Test(arguments: [false, true])

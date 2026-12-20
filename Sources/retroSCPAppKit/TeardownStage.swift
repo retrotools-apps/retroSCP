@@ -67,5 +67,5 @@ enum TeardownStage: CaseIterable {
     }
 
     private static let logger = Logger(
-        subsystem: "retroTools.MacSCP", category: "Teardown")
+        subsystem: "retroTools.retroSCP", category: "Teardown")
 }

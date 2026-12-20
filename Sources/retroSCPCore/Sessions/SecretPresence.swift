@@ -53,14 +53,14 @@ public protocol SecretPresence: Sendable {
 /// status comparison.
 public struct KeychainSecretPresence: SecretPresence {
     private static let logger = Logger(
-        subsystem: "retroTools.MacSCP", category: "KeychainSecretPresence")
+        subsystem: "retroTools.retroSCP", category: "KeychainSecretPresence")
 
     private let service: String
 
     /// The same default service `KeychainSecretStore` writes under — the two
     /// address one set of items, so a slot this reports on is a slot that
     /// store filled.
-    public init(service: String = "retroTools.MacSCP") {
+    public init(service: String = "retroTools.retroSCP") {
         self.service = service
     }
 

@@ -40,7 +40,7 @@ struct RemoteFileTableView: NSViewRepresentable {
     var directoryPath = "/"
     var transfersEnabled = true
     var onDropURLs: (([URL]) -> Void)? = nil
-    static let internalDragType = NSPasteboard.PasteboardType("retroTools.MacSCP.pane-transfer")
+    static let internalDragType = NSPasteboard.PasteboardType("retroTools.retroSCP.pane-transfer")
     var onMenuAction: ((BrowserMenuEntry, [RemoteFileItem]) -> Void)? = nil
     /// "Go up one directory" (M11j/T2) — driven by the ⌘↑ keyboard shortcut,
     /// wired to the SAME `viewModel.goUp()` call the toolbar's up-arrow

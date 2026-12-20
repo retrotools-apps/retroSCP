@@ -24,7 +24,7 @@ public struct KeychainError: Error, LocalizedError, Equatable, Sendable {
 public struct KeychainSecretStore: SecretStore {
     private let service: String
 
-    public init(service: String = "retroTools.MacSCP") {
+    public init(service: String = "retroTools.retroSCP") {
         self.service = service
     }
 

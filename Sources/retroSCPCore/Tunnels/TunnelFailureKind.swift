@@ -216,7 +216,7 @@ public enum TunnelFailureKind: Sendable, Equatable {
             // driving `retroscp-cli`; the GUI never sets it.
             return "the key is encrypted, and its passphrase was not looked up "
                 + "because the managed key store "
-                + "(~/Library/Application Support/macSCP/managed_keys.json) could not be read"
+                + "(~/Library/Application Support/retroSCP/managed_keys.json) could not be read"
         case .agentUnavailable:
             return "no ssh-agent answered on SSH_AUTH_SOCK"
         case .agentHasNoIdentities:

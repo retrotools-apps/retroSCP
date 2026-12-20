@@ -60,7 +60,7 @@ import retroSCPCore
 /// some window took it, and asks itself to close by the same route the drag
 /// already used.
 enum TabWindowCloseRequest {
-    static let notification = Notification.Name("retroTools.MacSCP.tabWindowShouldClose")
+    static let notification = Notification.Name("retroTools.retroSCP.tabWindowShouldClose")
     /// Spelled once, read by both halves below, so the two cannot disagree.
     static let windowIDKey = "windowID"
 
